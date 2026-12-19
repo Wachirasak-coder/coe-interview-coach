@@ -1,64 +1,83 @@
 import { useNavigate } from 'react-router-dom'
+import { Search, Zap, Building2, Award } from 'lucide-react'
 import { LEVEL_LABEL, type Level } from '../lib/types'
 import { useSelectedLevel } from '../lib/appState'
 
 const LEVELS: Level[] = ['P', 'S', 'W']
 const DESC: Record<Level, string> = {
-  P: 'สำหรับผู้ยื่นขอใบอนุญาตระดับภาคีพิเศษ เน้นผลงานเฉพาะด้านที่ทำจริง',
-  S: 'สำหรับผู้ยื่นขอใบอนุญาตระดับสามัญ ครอบคลุมทุกขอบเขตงาน',
-  W: 'สำหรับผู้ยื่นขอใบอนุญาตระดับวุฒิ เพิ่มมุมมองบริหารและนโยบาย',
+  P: 'เน้นผลงานเฉพาะด้านที่ทำจริง',
+  S: 'ผลงานเด่น 2–3 งาน ครอบคลุมทุกขอบเขตงาน',
+  W: 'เพิ่มมุมมองบริหาร เศรษฐศาสตร์ และนโยบาย',
 }
+const ICON: Record<Level, typeof Zap> = { P: Zap, S: Building2, W: Award }
+const TINT: Record<Level, string> = { P: '#E8F1FF', S: '#FFF1E6', W: '#F3ECFF' }
+const INK: Record<Level, string> = { P: '#1C4F9C', S: '#B5541A', W: '#6A3FC7' }
 
 export default function Home() {
   const [selected, setLevel] = useSelectedLevel()
   const navigate = useNavigate()
+  const go = () => selected && navigate('/works')
 
   return (
-    <div
-      className="min-h-full flex flex-col items-center justify-center px-6 py-16 text-center"
-      style={{
-        background:
-          'radial-gradient(ellipse at top, var(--surface) 0%, var(--surface-alt) 55%, var(--home-gradient-end) 100%)',
-      }}
-    >
-      <h1 className="text-3xl md:text-5xl font-medium mb-10 max-w-2xl">
-        เตรียมสอบสัมภาษณ์ระดับไหนดีครับ
-      </h1>
+    <div className="max-w-3xl mx-auto px-4 md:px-6 py-8 md:py-14">
+      <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-6">เตรียมสอบสัมภาษณ์<br className="md:hidden" />ระดับไหนดีครับ</h1>
 
-      <div className="w-full max-w-xl card p-2 flex items-center gap-2 mx-auto">
-        <div className="flex-1 flex items-center gap-2 overflow-x-auto px-2">
-          {LEVELS.map((lv) => (
+      {/* Capsule search bar: summary of the choice + coral go button */}
+      <div className="search-pill flex items-center gap-3 pl-5 pr-2 py-2 mb-8">
+        <Search size={20} style={{ color: 'var(--text-muted)' }} />
+        <div className="flex-1 text-left min-w-0">
+          <div className="text-sm font-semibold truncate">
+            {selected ? LEVEL_LABEL[selected] : 'เลือกระดับใบอนุญาต'}
+          </div>
+          <div className="text-xs truncate" style={{ color: 'var(--text-muted)' }}>
+            ระดับ · ขอบเขตงาน · ผลงานเด่น 2–3 งาน
+          </div>
+        </div>
+        <button
+          onClick={go}
+          disabled={!selected}
+          aria-label="ไปหน้าผลงาน"
+          className="w-12 h-12 rounded-full grid place-items-center text-white shrink-0 disabled:opacity-40"
+          style={{ background: 'var(--primary-gradient)' }}
+        >
+          <Search size={20} />
+        </button>
+      </div>
+
+      <h2 className="text-lg font-semibold mb-3">ระดับใบอนุญาต</h2>
+      <div className="grid gap-3">
+        {LEVELS.map((lv) => {
+          const Icon = ICON[lv]
+          const on = selected === lv
+          return (
             <button
               key={lv}
               onClick={() => setLevel(lv)}
-              className={`shrink-0 rounded-full px-5 py-3 text-sm font-semibold transition ${
-                selected === lv
-                  ? 'text-white'
-                  : 'hover:bg-[var(--surface-alt)]'
-              }`}
-              style={selected === lv ? { background: 'var(--primary)' } : undefined}
+              aria-pressed={on}
+              className="card flex items-center gap-4 p-3 text-left hover:shadow-md"
+              style={on ? { borderColor: 'var(--text)', boxShadow: '0 0 0 1px var(--text)' } : undefined}
             >
-              {LEVEL_LABEL[lv]}
+              <span className="w-14 h-14 rounded-xl grid place-items-center shrink-0" style={{ background: TINT[lv], color: INK[lv] }}>
+                <Icon size={26} />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-semibold">{LEVEL_LABEL[lv]}</span>
+                <span className="block text-sm" style={{ color: 'var(--text-muted)' }}>{DESC[lv]}</span>
+              </span>
             </button>
-          ))}
-        </div>
+          )
+        })}
       </div>
 
-      {selected && (
-        <p className="mt-4 max-w-xl text-sm" style={{ color: 'var(--text-muted)' }}>
-          {DESC[selected]}
-        </p>
-      )}
-
       <button
-        onClick={() => selected && navigate('/works')}
+        onClick={go}
         disabled={!selected}
-        className="btn-primary mt-8 px-8 py-3 font-semibold rounded-full disabled:opacity-40"
+        className="btn-primary w-full mt-6 py-3.5 font-semibold disabled:opacity-40"
       >
-        {selected ? `ไปหน้าผลงาน (${LEVEL_LABEL[selected]}) →` : 'เลือกระดับใบอนุญาตก่อน'}
+        {selected ? 'ไปต่อ เพิ่มผลงาน' : 'เลือกระดับใบอนุญาตก่อน'}
       </button>
 
-      <p className="mt-10 max-w-xl text-sm" style={{ color: 'var(--text-muted)' }}>
+      <p className="mt-6 text-sm" style={{ color: 'var(--text-muted)' }}>
         เลือกระดับใบอนุญาตที่จะยื่นขอ แล้วอัปโหลดผลงานเด่น 2–3 ชิ้น เพื่อสร้างคำถามฝึกซ้อม
       </p>
     </div>

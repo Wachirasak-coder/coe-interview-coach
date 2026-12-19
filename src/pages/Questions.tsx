@@ -64,22 +64,23 @@ export default function Questions() {
             {items.map((item, i) => {
               const globalIdx = session.items.indexOf(item)
               return (
-                <div key={globalIdx} className="card p-4">
+                <div key={globalIdx} className="card p-4 hover:shadow-md">
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <span
-                        className="chip text-white mb-2 inline-block"
-                        style={{ background: CATEGORY_COLOR[item.category] }}
+                        className="chip mb-2 inline-flex items-center gap-1.5"
+                        style={{ background: 'var(--surface-alt)', color: 'var(--text)' }}
                       >
+                        <span className="w-2 h-2 rounded-full" style={{ background: CATEGORY_COLOR[item.category] }} />
                         {CATEGORY_LABEL[item.category]}
                       </span>
                       <p>{i + 1}. {item.text}</p>
                     </div>
-                    <button onClick={() => toggle(globalIdx, 'starred')}>
+                    <button onClick={() => toggle(globalIdx, 'starred')} aria-label="ติดดาว" className="p-1">
                       <Star
                         size={20}
-                        fill={item.starred ? '#F9A825' : 'none'}
-                        color={item.starred ? '#F9A825' : 'var(--text-muted)'}
+                        fill={item.starred ? '#FF385C' : 'none'}
+                        color={item.starred ? '#FF385C' : 'var(--text-muted)'}
                       />
                     </button>
                   </div>

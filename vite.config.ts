@@ -18,7 +18,7 @@ export default defineConfig({
         name: 'COE Interview Coach',
         short_name: 'COE Coach',
         description: 'ฝึกตอบคำถามสอบสัมภาษณ์ใบอนุญาตวิศวกรไฟฟ้า (Offline)',
-        theme_color: '#0B57D0',
+        theme_color: '#FF385C',
         background_color: '#FFFFFF',
         display: 'standalone',
         start_url: '/',
