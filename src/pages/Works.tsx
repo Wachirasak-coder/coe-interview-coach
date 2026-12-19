@@ -24,7 +24,7 @@ export default function Works() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-6 py-8">
+    <div className="max-w-6xl mx-auto px-4 md:px-6 py-8">
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold">ผลงานของฉัน</h1>
         <span className="text-sm" style={{ color: 'var(--text-muted)' }}>
@@ -32,40 +32,47 @@ export default function Works() {
         </span>
       </div>
 
-      <div className="flex gap-4 overflow-x-auto pb-4">
+      <div className="grid gap-x-5 gap-y-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         {works?.map((w) => (
           <button
             key={w.id}
             onClick={() => navigate(`/works/${w.id}`)}
-            className="relative shrink-0 w-72 aspect-video rounded-2xl overflow-hidden shadow transition hover:scale-[1.04]"
-            style={{ background: '#222' }}
+            className="photo-card text-left"
           >
-            {w.images[0] && (
-              <img src={w.images[0]} className="absolute inset-0 w-full h-full object-cover" />
-            )}
             <div
-              className="absolute inset-0"
-              style={{ background: 'linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,0) 60%)' }}
-            />
-            <div className="absolute bottom-0 left-0 right-0 p-4 text-left">
-              <div className="text-white text-lg font-bold line-clamp-2">{w.title}</div>
-              <div className="flex gap-1 mt-2 flex-wrap">
-                {w.scopes.map((s) => (
-                  <span key={s} className="chip bg-white/20 text-white">{s}</span>
-                ))}
-              </div>
+              className="photo relative aspect-[20/13] rounded-2xl overflow-hidden transition"
+              style={{ background: 'var(--surface-alt)' }}
+            >
+              {w.images[0] ? (
+                <img src={w.images[0]} alt="" className="absolute inset-0 w-full h-full object-cover" />
+              ) : (
+                <div className="absolute inset-0 grid place-items-center text-sm" style={{ color: 'var(--text-muted)' }}>
+                  ยังไม่มีรูปปก
+                </div>
+              )}
+              <span
+                className="absolute top-3 left-3 rounded-full px-2.5 py-0.5 text-xs font-semibold shadow-sm"
+                style={{ background: '#fff', color: '#222' }}
+              >
+                {w.images.length} รูป
+              </span>
+            </div>
+            <div className="mt-2 font-semibold line-clamp-2">{w.title}</div>
+            <div className="text-sm line-clamp-1" style={{ color: 'var(--text-muted)' }}>
+              {w.scopes.length ? w.scopes.join(' · ') : 'ยังไม่ได้เลือกขอบเขตงาน'}
             </div>
           </button>
         ))}
 
         {(works?.length || 0) < 3 && (
-          <button
-            onClick={addWork}
-            className="shrink-0 w-72 aspect-video rounded-2xl border-2 border-dashed flex flex-col items-center justify-center gap-2 hover:bg-[var(--surface-alt)]"
-            style={{ borderColor: 'var(--text-muted)' }}
-          >
-            <Plus size={32} />
-            <span className="font-semibold">เพิ่มผลงาน</span>
+          <button onClick={addWork} className="text-left">
+            <div
+              className="aspect-[20/13] rounded-2xl border-2 border-dashed flex flex-col items-center justify-center gap-2 transition hover:bg-[var(--surface-alt)]"
+              style={{ borderColor: 'var(--border)' }}
+            >
+              <Plus size={32} />
+              <span className="font-semibold">เพิ่มผลงาน</span>
+            </div>
           </button>
         )}
       </div>
