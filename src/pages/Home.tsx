@@ -14,36 +14,53 @@ export default function Home() {
   const navigate = useNavigate()
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-12">
-      <h1 className="text-3xl md:text-4xl font-bold mb-2">เตรียมสอบสัมภาษณ์ระดับไหนดีครับ</h1>
-      <p className="mb-8" style={{ color: 'var(--text-muted)' }}>
+    <div
+      className="min-h-full flex flex-col items-center justify-center px-6 py-16 text-center"
+      style={{
+        background:
+          'radial-gradient(ellipse at top, var(--surface) 0%, var(--surface-alt) 55%, var(--home-gradient-end) 100%)',
+      }}
+    >
+      <h1 className="text-3xl md:text-5xl font-medium mb-10 max-w-2xl">
+        เตรียมสอบสัมภาษณ์ระดับไหนดีครับ
+      </h1>
+
+      <div className="w-full max-w-xl card p-2 flex items-center gap-2 mx-auto">
+        <div className="flex-1 flex items-center gap-2 overflow-x-auto px-2">
+          {LEVELS.map((lv) => (
+            <button
+              key={lv}
+              onClick={() => setLevel(lv)}
+              className={`shrink-0 rounded-full px-5 py-3 text-sm font-semibold transition ${
+                selected === lv
+                  ? 'text-white'
+                  : 'hover:bg-[var(--surface-alt)]'
+              }`}
+              style={selected === lv ? { background: 'var(--primary)' } : undefined}
+            >
+              {LEVEL_LABEL[lv]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {selected && (
+        <p className="mt-4 max-w-xl text-sm" style={{ color: 'var(--text-muted)' }}>
+          {DESC[selected]}
+        </p>
+      )}
+
+      <button
+        onClick={() => selected && navigate('/works')}
+        disabled={!selected}
+        className="btn-primary mt-8 px-8 py-3 font-semibold rounded-full disabled:opacity-40"
+      >
+        {selected ? `ไปหน้าผลงาน (${LEVEL_LABEL[selected]}) →` : 'เลือกระดับใบอนุญาตก่อน'}
+      </button>
+
+      <p className="mt-10 max-w-xl text-sm" style={{ color: 'var(--text-muted)' }}>
         เลือกระดับใบอนุญาตที่จะยื่นขอ แล้วอัปโหลดผลงานเด่น 2–3 ชิ้น เพื่อสร้างคำถามฝึกซ้อม
       </p>
-      <div className="grid gap-4 md:grid-cols-3">
-        {LEVELS.map((lv) => (
-          <button
-            key={lv}
-            onClick={() => {
-              setLevel(lv)
-              navigate('/works')
-            }}
-            className={`card p-6 text-left transition hover:scale-[1.02] border-2 ${
-              selected === lv ? 'border-[var(--primary)]' : 'border-transparent'
-            }`}
-          >
-            <div className="text-lg font-bold mb-1">{LEVEL_LABEL[lv]}</div>
-            <div className="text-sm" style={{ color: 'var(--text-muted)' }}>{DESC[lv]}</div>
-          </button>
-        ))}
-      </div>
-      {selected && (
-        <button
-          onClick={() => navigate('/works')}
-          className="btn-primary mt-8 px-6 py-3 font-semibold"
-        >
-          ไปหน้าผลงาน ({LEVEL_LABEL[selected]}) →
-        </button>
-      )}
     </div>
   )
 }
