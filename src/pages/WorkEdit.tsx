@@ -75,6 +75,7 @@ export default function WorkEdit() {
         fields: { ...work.fields, ...fields, equipment: equipment || work.fields.equipment },
       })
     } catch (e) {
+      console.error('PDF extraction failed:', e)
       setPdfStatus('อ่านไฟล์ไม่สำเร็จ กรุณากรอกฟอร์มเอง')
     }
   }
