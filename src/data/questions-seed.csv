@@ -1,0 +1,129 @@
+﻿id,levels,scopes,category,keywords,template,hint
+Q001,P|S|W,all,overview,,กรุณาเล่าสรุปภาพรวมของผลงาน {project} ให้ฟังสั้นๆ ภายใน 3-5 นาที,เล่าที่มา ขอบเขต บทบาทของท่าน ผลลัพธ์ เป็นตัวเลข
+Q002,P|S|W,all,overview,,ในผลงาน {project} ท่านรับผิดชอบส่วนไหนบ้าง ตั้งแต่ต้นจนจบโครงการ,แยกให้ชัดว่าอะไรท่านทำเอง อะไรทีมทำ
+Q003,P|S|W,all,overview,,อะไรคือความท้าทายหรือปัญหาที่สำคัญที่สุดในผลงาน {project} และท่านแก้ไขอย่างไร,ปัญหา > สาเหตุ > วิธีแก้ > ผลลัพธ์
+Q004,S|W,all,overview,,ในผลงาน {project} ท่านนำเทคโนโลยีหรือนวัตกรรมอะไรมาใช้ ยกตัวอย่างและอธิบายเหตุผล,
+Q005,S|W,all,overview,,ผลงาน {project} มีความคุ้มค่าเชิงเศรษฐศาสตร์อย่างไร ท่านวิเคราะห์ให้ฟังได้หรือไม่,"Payback, NPV, IRR หรือเงินที่ประหยัดได้ต่อปี"
+Q006,P|S|W,all,overview,,ถ้าย้อนเวลากลับไปทำผลงาน {project} ใหม่ ท่านจะปรับปรุงอะไร เพราะเหตุใด,
+Q007,P|S|W,all,drawing,sld|single line,"กรุณาไล่วงจรใน SLD ของผลงาน {project} จากจุดจ่ายไฟ เช่น หม้อแปลง ไปจนถึงโหลดปลายทาง (MDB, DB)",ชี้ทีละอุปกรณ์ บอกพิกัดและหน้าที่
+Q008,P|S|W,all,drawing,sld|as-built,แบบ SLD กับ As-Built Drawing ในผลงาน {project} คืออะไร มีหน้าที่และแตกต่างกันอย่างไร,
+Q009,P|S|W,design|build|operate,drawing,transformer|หม้อแปลง,ทำไมเลือกหม้อแปลงขนาด {kva} kVA ในผลงาน {project} แทนขนาดที่ใหญ่หรือเล็กกว่า,Max Demand + Future 20-25% / Loading 75-80% แล้วปัดขึ้นขนาดมาตรฐาน
+Q010,P|S|W,design|build,drawing,transformer|หม้อแปลง|dry type|oil,ทำไมเลือกหม้อแปลงชนิดนี้ (Dry type/Oil type) ในผลงาน {project} อธิบายข้อดี ข้อเสีย และความเหมาะสมกับหน้างาน,
+Q011,P|S|W,design|build|operate,drawing,transformer|หม้อแปลง|nameplate,ท่านคำนวณกระแสพิกัดของหม้อแปลงในผลงาน {project} อย่างไร และต้องดูค่าอะไรจาก Nameplate บ้าง,"I = S/(√3·V); ดู kVA, แรงดัน, %Z, Vector group"
+Q012,P|S|W,design|build,drawing,cable|สาย|breaker|เบรกเกอร์|mdb,ทำไมเลือกสายไฟ เบรกเกอร์ และตู้ MDB ที่มีพิกัดและค่า IC ตามที่ใช้ในผลงาน {project} มีเกณฑ์การคำนวณอย่างไร,
+Q013,P|S|W,design|build|inspect,drawing,voltage drop|แรงดันตก|cable,ท่านคำนวณ Voltage Drop ในผลงาน {project} อย่างไร และควบคุมไม่ให้เกินค่ามาตรฐานเท่าใด,
+Q014,P|S|W,all,drawing,standard|มาตรฐาน|วสท|iec,"ผลงาน {project} ใช้มาตรฐานอะไรในการออกแบบและติดตั้ง เช่น วสท., IEC, IEEE, มอก.",
+Q015,S|W,plan|design,drawing,kv|voltage|แรงดัน,ทำไมเลือกระดับแรงดัน {voltage} ในผลงาน {project} มีปัจจัยอะไรในการตัดสินใจ,
+Q016,S|W,design|inspect,drawing,short circuit|ลัดวงจร|mdb,ถ้าเกิดลัดวงจรที่ตู้ MDB ในผลงาน {project} กระแสลัดวงจรมีค่าประมาณเท่าใด และท่านใช้ค่านี้เลือกอุปกรณ์อย่างไร,
+Q017,P|S|W,build|inspect|operate,testing,fat|sat|commissioning|ทดสอบ,"FAT, SAT และ Commissioning คืออะไร และมีความสำคัญอย่างไรในผลงาน {project}",
+Q018,P|S|W,build|inspect|operate,testing,commissioning|sat,อธิบายขั้นตอน SAT & Commissioning ของ{equipment}ในผลงาน {project},
+Q019,P|S|W,build|inspect|operate,testing,insulation|hi-pot|relay test|ทดสอบ,"ในผลงาน {project} ท่านทดสอบอะไรบ้าง เช่น Insulation Test, Relay Test, CB Timing, Hi-pot อธิบายหลักการสั้นๆ",
+Q020,P|S|W,build|inspect|operate,testing,ทดสอบ|test,หากผลการทดสอบในผลงาน {project} ไม่ผ่านเกณฑ์ ท่านจะดำเนินการอย่างไรต่อ,
+Q021,P|S|W,inspect|operate,testing,thermoscan|thermo|hotspot|ความร้อน,ท่านเคยใช้ Thermoscan ตรวจสอบหรือไม่ หากพบจุดร้อน (Hotspot) จะวิเคราะห์สาเหตุและแก้ไขอย่างไร,
+Q022,P|S|W,build|inspect,testing,transformer|หม้อแปลง,ก่อนจ่ายไฟหม้อแปลงที่ติดตั้งใหม่ ท่านทดสอบอะไรบ้าง และเกณฑ์ยอมรับเป็นอย่างไร,"IR/PI, TTR, Winding resistance, BDV น้ำมัน"
+Q023,P|S|W,build|operate|inspect,testing,insulation|megger|ฉนวน,อธิบายการทดสอบความต้านทานฉนวนของสายแรงต่ำ ค่าที่ยอมรับได้ และถ้าต่ำกว่าเกณฑ์จะทำอย่างไร,
+Q024,S|W,operate|inspect,testing,dga|น้ำมันหม้อแปลง|acetylene,ผล DGA น้ำมันหม้อแปลงพบ Acetylene (C2H2) สูงผิดปกติ ท่านตีความอย่างไร และแนะนำให้ทำอะไรต่อ,C2H2 สูง บ่งชี้ Arcing ภายใน
+Q025,P|S|W,build|operate,testing,generator|เครื่องกำเนิด|load bank,อธิบายวัตถุประสงค์และขั้นตอนการทดสอบเครื่องกำเนิดไฟฟ้าด้วย Load Bank,
+Q026,P|S|W,build|operate,testing,ats|transfer,ท่านทดสอบการทำงานของ ATS ร่วมกับเครื่องกำเนิดไฟฟ้าอย่างไร และลำดับการทำงานเมื่อไฟดับเป็นอย่างไร,
+Q027,P|S|W,build,testing,motor|มอเตอร์,ก่อนเริ่มเดินมอเตอร์ขนาดใหญ่ครั้งแรก ท่านต้องตรวจสอบอะไรบ้าง,
+Q028,P|S|W,all,safety,clearance|ระยะ|แรงสูง,ระยะปลอดภัย (Safety Clearance) ของอุปกรณ์ไฟฟ้าในผลงาน {project} เป็นเท่าใด และอ้างอิงมาตรฐานอะไร,
+Q029,P|S|W,all,safety,,หากพบผู้ถูกไฟฟ้าดูดในพื้นที่ทำงาน ท่านในฐานะวิศวกรผู้ควบคุมงานจะช่วยเหลือเบื้องต้นอย่างไร,ตัดไฟก่อน ห้ามสัมผัสตัว แจ้ง 1669 ทำ CPR
+Q030,P|S|W,build|operate,safety,loto|lockout,ท่านควบคุมขั้นตอน Lockout-Tagout ก่อนเริ่มงานบำรุงรักษาระบบไฟฟ้าแรงสูงอย่างไร,
+Q031,S|W,design|inspect|operate,safety,arc flash,Arc Flash คืออะไร และท่านมีมาตรการลดความเสี่ยงต่อผู้ปฏิบัติงานที่ตู้ MDB อย่างไร,
+Q032,P|S|W,all,ethics,,หากผู้รับเหมาเสนอลดสเปกอุปกรณ์เพื่อเพิ่มกำไร โดยอ้างว่ายังใช้งานได้และไม่มีใครรู้ ท่านในฐานะวิศวกรจะจัดการอย่างไร,ยึดความปลอดภัยสาธารณะและจรรยาบรรณ ไม่ลงนาม บันทึกเป็นลายลักษณ์อักษร
+Q033,P|S|W,all,ethics,,หากเจ้าของโครงการกดดันให้ท่านลงนามรับรองงานที่ไม่เป็นไปตามแบบและมาตรฐาน เพื่อเบิกจ่ายเงิน ท่านจะทำอย่างไร,
+Q034,S|W,all,ethics,,ท่านมีหน้าที่รับผิดชอบต่อความปลอดภัยสาธารณะอย่างไรตาม พ.ร.บ.วิศวกร พ.ศ. 2542 และข้อบังคับสภาวิศวกร,
+Q035,S|W,build|operate,ethics,อาคาร|building|ฉุกเฉิน,หากเจ้าของอาคารต้องการลดงบโดยไม่ติดตั้งไฟฉุกเฉินในบางพื้นที่ที่กฎหมายกำหนด ท่านจะให้คำแนะนำและดำเนินการอย่างไร,
+Q036,P|S|W,all,ethics,,ถ้ามีข้อกำหนดขัดกันระหว่างกฎกระทรวง มาตรฐาน วสท. และมาตรฐานสากล (IEC/NFPA) ท่านจะยึดเอกสารใดเป็นหลัก เพราะอะไร,กฎหมายมาก่อน แล้วมาตรฐานในประเทศ แล้วมาตรฐานสากล
+Q037,P|S|W,all,ethics,,การพัฒนาวิชาชีพต่อเนื่อง (CPD) สำคัญอย่างไรต่อการรักษาใบอนุญาตและการทำงานของท่าน,
+Q038,S|W,all,safety,อาคารสูง|อาคาร|building,กฎหมายควบคุมอาคารที่เกี่ยวกับระบบไฟฟ้าซึ่งสำคัญในผลงาน {project} มีอะไรบ้าง,
+Q039,P|S|W,design|build|operate,specific,hermetic|transformer|หม้อแปลง,ทำไมเลือกหม้อแปลงแบบ Hermetically Sealed และมีข้อดี ข้อเสียอย่างไร,ไม่มี Conservator/Silica gel บำรุงรักษาน้อย แต่ซ่อมยาก ราคาสูงกว่า 5-10%
+Q040,P|S|W,design|build,specific,dyn11|vector group|กฟภ|pea,Vector Group Dyn11 ของหม้อแปลง กฟภ. มีความหมายอย่างไร และทำไมจึงเลือกใช้,"Delta ดัก 3rd harmonic, Star มี Neutral, เลื่อนเฟส -30°"
+Q041,S|W,design|plan,specific,tie|หม้อแปลง 2|bus tie,ทำไมไม่ออกแบบ Tie หม้อแปลง 2 ลูก และการ Tie มีข้อดี ข้อเสียอย่างไร,"Isc เพิ่ม 2 เท่า ต้องมี Interlock, %Z/Vector group ต้องเท่ากัน"
+Q042,P|S|W,design|build,specific,xlpe|22 kv|cable|สายแรงสูง,สาย XLPE 12/20(24) kV หมายความว่าอย่างไร,U0/U/Um ตาม IEC 60502-2
+Q043,S|W,design|operate,specific,relay|รีเลย์|49|transformer,รีเลย์เบอร์ 49 คืออะไร และตั้งค่า Alarm/Trip ที่กี่องศา,"Oil ~85-90 Alarm, ~95-100 Trip; Winding ~115-120 / ~130-140 °C"
+Q044,S|W,design|operate,specific,50n|51n|ground fault|relay,รีเลย์ 50N/51N คืออะไร ต่อ CT แบบ Residual กับ Core Balance ต่างกันอย่างไร,
+Q045,P|S|W,design|build,specific,sac|space aerial|สายอากาศ,สาย SAC ย่อมาจากอะไร และทำไมเลือกขนาด 185 sq.mm.,"Space Aerial Cable; Ampacity, VD, Isc, ขนาดมาตรฐาน กฟภ."
+Q046,P|S|W,build|design,specific,terminal kit|termination|cable,Terminal Kit คืออะไร มีหน้าที่อะไร,"Stress control, กัน PD/Flashover, ซีลความชื้น"
+Q047,P|S|W,design|build,specific,arrester|la|ล่อฟ้าแรงสูง,"Lightning Arrester 21 kV กับ 24 kV, 5 kA ต่างกันอย่างไร เลือกใช้อย่างไร",Ur ≥ TOV; 5 kA คือ In ตาม IEC 60099-4
+Q048,P|S|W,design|inspect|operate,specific,breaker|lsig|setting|เบรกเกอร์,อธิบายการปรับตั้งเบรกเกอร์แบบ LSIG ให้เกิด Selectivity,"L=Overload, S=Short time, I=Instantaneous, G=Ground fault"
+Q049,P|S|W,design|build,specific,spd|surge,"SPD ทำงานอย่างไร และ Class I, II, III ต่างกันอย่างไร ติดตั้งที่ตำแหน่งใด",
+Q050,P|S|W,design|build|inspect,specific,ล่อฟ้า|lightning|mesh|rolling sphere,"ระบบล่อฟ้าในผลงาน {project} ออกแบบด้วยวิธีใด (Mesh, Rolling Sphere, Protective Angle) และขนาดตาข่ายเท่าใดตาม LPL","IEC 62305: Class I 5x5, II 10x10, III 15x15, IV 20x20 m"
+Q051,P|S|W,build|inspect,specific,aluminum|อลูมิเนียม|copper|ล่อฟ้า,ตัวนำล่อฟ้า Aluminum ต่อกับ Copper Down Conductor ต้องต่อผ่านอะไร เพราะเหตุใด,Galvanic corrosion ใช้ Bimetallic connector
+Q052,P|S|W,design|build,specific,grounding|ต่อลงดิน|e1|earth,"E1, E2, E3 คืออะไร และระบบดินล่อฟ้ากับดินไฟฟ้าต้องต่อถึงกันอย่างไร",Bond ที่ Main Earthing Bar ตาม IEC 62305-4
+Q053,P|S|W,design|inspect,specific,capacitor|คาปาซิเตอร์|power factor,ทำไมเลือกคาปาซิเตอร์พิกัด 525V สำหรับระบบ 400V และ Cap 400V มีข้อเสียอย่างไร,"Margin ต่อ TOV/Harmonic, ใช้ร่วม Detuned reactor 7%"
+Q054,P|S|W,design|build,specific,mdb|form|iec 61439,ตู้ MDB ในผลงาน {project} เป็น Form อะไรตาม IEC 61439-2 เพราะเหตุใด,
+Q055,P|S|W,design|build,specific,fire resistant|สายทนไฟ|fire,ในอาคารใช้สายทนไฟกับวงจรใดบ้าง และมาตรฐานที่เกี่ยวข้องคืออะไร,"Fire pump, Smoke fan, Fire alarm, Emergency light, Fireman lift"
+Q056,S|W,design|build,specific,underground|ใต้ดิน|cross-bonding|sheath,Cross-Bonding กับ Single Point Bonding คืออะไร ทำไปเพื่ออะไร และทำไมควบคุมแรงดัน Sheath ไม่เกิน 65V,
+Q057,S|W,design|build,specific,underground|ใต้ดิน|splicing|riser,จุดต่อระหว่างสายใต้ดินกับสายอากาศเรียกว่าอะไร และหลักสำคัญของการ Splicing Cable คืออะไร,
+Q058,S|W,design|plan,specific,substation|สถานีไฟฟ้า|กฟน|กฟภ,มาตรฐานหลักของ กฟน./กฟภ. ที่ใช้ออกแบบสถานีไฟฟ้ามีอะไรบ้าง,
+Q059,S|W,design|plan,specific,substation|surge|switching,Lightning Surge และ Switching Surge คืออะไร และป้องกันในสถานีไฟฟ้าอย่างไร,
+Q060,S|W,design|plan|inspect,specific,short circuit|fault|substation,"ท่านคำนวณ Short Circuit Current (3-Phase, SLG) อย่างไร และนำค่าไปใช้อะไรต่อ",
+Q061,S|W,design|operate,specific,relay|protection|โรงงาน,ท่านมีหลักการเลือก Protection Relay และตั้งค่าให้เหมาะกับอุปกรณ์อย่างไร,
+Q062,P|S|W,design|build,specific,ats|4-pole|3-pole,ATS แบบ 3-Pole กับ 4-Pole ต่างกันอย่างไร ควรเลือกใช้แบบใดในสถานการณ์ใด,
+Q063,P|S|W,design|operate,specific,sf6|gis|switchgear,ก๊าซ SF6 ในอุปกรณ์ไฟฟ้าแรงสูงทำหน้าที่สำคัญ 2 อย่างคืออะไร,ดับอาร์กและเป็นฉนวน
+Q064,P|S|W,design|operate,specific,generator|เครื่องกำเนิด|prime|standby,ท่านเลือกขนาดเครื่องกำเนิดไฟฟ้าจากอะไร และพิกัด Prime กับ Standby ต่างกันอย่างไร,
+Q065,P|S|W,operate|plan,specific,pm|preventive|บำรุงรักษา,แผนบำรุงรักษาเชิงป้องกัน (PM) ในผลงาน {project} มีอะไรบ้าง และวัดผลสำเร็จอย่างไร,
+Q066,S|W,plan,specific,transformer|load profile|หม้อแปลง,"อธิบายการกำหนดขนาดหม้อแปลงหลักจาก Load Profile, Demand Factor, Diversity Factor และแผนขยายอนาคต",
+Q067,S|W,plan,specific,solar|pv|โซลาร์,ในการวางโครงการ Solar Farm/Rooftop ต้องใช้ขั้นตอนและเอกสารอะไรในการขออนุญาต กกพ. และการเชื่อมต่อกับการไฟฟ้า,
+Q068,S|W,plan,specific,solar|pv|reverse power|overvoltage,"Solar Rooftop จำนวนมากในระบบจำหน่ายทำให้เกิดปัญหาอะไร (Overvoltage, Reverse Power) และแก้อย่างไร",
+Q069,S|W,plan,specific,harmonic|vfd|power factor,วางแผนจัดการ Power Factor และฮาร์มอนิกจาก VFD ตั้งแต่ขั้นออกแบบอย่างไร เลือก Capacitor Bank/Active Filter อย่างไร,
+Q070,S|W,plan,specific,energy|พลังงาน|audit,อธิบายขั้นตอน Energy Audit อย่างเป็นระบบ และยกตัวอย่างมาตรการอนุรักษ์พลังงาน 3 มาตรการ,
+Q071,S|W,plan,specific,bess|battery|แบตเตอรี่,BESS ใช้ร่วมกับ Solar Rooftop มีประโยชน์อย่างไร และกำหนดขนาดกับกลยุทธ์ควบคุมอย่างไร,
+Q072,S|W,plan,specific,ev|charging,สถานีอัดประจุ EV จำนวนมากส่งผลต่อระบบจำหน่ายอย่างไร และวางแผนบรรเทาอย่างไร,
+Q073,S|W,plan,specific,hospital|โรงพยาบาล|generator|ups,"วางแผนระบบไฟฟ้าสำรองสำหรับโรงพยาบาลอย่างไร แยกโหลด Critical, Essential, Normal และเลือก Generator/UPS อย่างไร",
+Q074,S|W,plan,specific,substation|site,เกณฑ์เลือกตำแหน่งที่ตั้งสถานีไฟฟ้าแห่งใหม่มีอะไรบ้าง,
+Q075,S|W,plan,specific,overhead|underground|ใต้ดิน,สายอากาศกับสายใต้ดินในเขตเมืองต่างกันอย่างไรด้านต้นทุน ความเชื่อถือได้ ความปลอดภัย และการบำรุงรักษา,
+Q076,S|W,plan,specific,data center|tier|redundancy,ระบบไฟฟ้า Data Center Tier III ต้องมี Redundancy อย่างไร อธิบาย N+1 และ 2N,
+Q077,S|W,design,specific,derating|cable|สาย,ปัจจัยลดทอน (Derating Factor) ในการเลือกขนาดสายตาม วสท. มีอะไรบ้าง ประยุกต์ใช้กับรางเคเบิลที่มีสายมากและร้อนอย่างไร,
+Q078,S|W,design,specific,coordination|tcc|selectivity,อธิบาย Selective Coordination ระหว่างเบรกเกอร์ Main กับ Branch ด้วย TCC และทำไมสำคัญในโรงพยาบาล,
+Q079,S|W,design,specific,tn-c-s|tt|grounding,ระบบดิน TN-C-S กับ TT ต่างกันอย่างไร เหมาะกับอาคารแบบใด,
+Q080,S|W,design,specific,i2t|cable|short circuit,ค่า I²t ของสายสัมพันธ์กับการเลือกอุปกรณ์ป้องกันอย่างไร ตรวจสอบอย่างไรว่าสายทนพลังงานลัดวงจรได้,
+Q081,S|W,design,specific,%z|impedance|transformer,%Z ของหม้อแปลงมีผลต่อกระแสลัดวงจรอย่างไร ถ้าต้องจำกัดกระแสลัดวงจรจะเลือก %Z เท่าใด,
+Q082,S|W,design,specific,neutral|harmonic|นิวทรัล,กำหนดขนาดตัวนำนิวทรัลอย่างไร และเมื่อใดต้องใหญ่กว่าปกติ,
+Q083,S|W,design,specific,generator|อาคารสูง|emergency,อธิบายการคำนวณขนาดเครื่องกำเนิดไฟฟ้าสำรองของอาคารสูง และโหลดใดที่กฎหมายบังคับให้มีไฟสำรอง,
+Q084,S|W,design,specific,motor|starting|soft starter|star-delta,"เปรียบเทียบการเริ่มเดินมอเตอร์แบบ DOL, Star-Delta และ Soft Starter",
+Q085,S|W,design,specific,motor|มอเตอร์|overload,อธิบายการเลือกเบรกเกอร์และตั้ง Overload Relay ของมอเตอร์ 3 เฟส 50 แรงม้า,
+Q086,S|W,design,specific,power factor|apfc|capacitor,ออกแบบ APFC เพื่อปรับ PF จาก 0.80 เป็น 0.95 กำหนด kVAR รวมและขนาดแต่ละสเต็ปอย่างไร,Qc = P(tanφ1 − tanφ2)
+Q087,S|W,design,specific,hazardous|ex|zone,"Zone 0, 1, 2 ตาม IEC 60079 ต่างกันอย่างไร และอ่านสัญลักษณ์ Ex de IIC T4 Gb อย่างไร",
+Q088,S|W,design,specific,fire alarm|smoke|แจ้งเหตุ,ท่านแบ่งโซนระบบแจ้งเหตุเพลิงไหม้ของอาคารสูงอย่างไร และเลือกชนิดอุปกรณ์ตรวจจับอย่างไร,
+Q089,S|W,design,specific,hospital|โรงพยาบาล|ห้องผ่าตัด,ระบบไฟฟ้าห้องผ่าตัดมีข้อกำหนดพิเศษอย่างไร Isolated Power System และ LIM มีไว้เพื่ออะไร,
+Q090,S|W,design,specific,solar|pv|grid,การออกแบบ Solar Rooftop แบบ Grid-Connected ต้องพิจารณาประเด็นวิศวกรรมและข้อกำหนดการไฟฟ้าอะไรบ้าง,
+Q091,S|W,build,specific,submittal|material|วัสดุ,ขั้นตอนพิจารณาอนุมัติ Material Submittal ของผู้รับเหมาควรเป็นอย่างไร,
+Q092,S|W,build,specific,ul|iec|ansi|มาตรฐาน,ผู้รับเหมาเสนออุปกรณ์มาตรฐาน UL/ANSI แต่แบบระบุ IEC ท่านพิจารณาอนุมัติอย่างไร ใช้เอกสารอะไรประกอบ,
+Q093,S|W,build,specific,mdb|visual|inspection,ตรวจตู้ MDB ที่ติดตั้งใหม่ด้วยสายตาก่อนจ่ายไฟ ท่านให้ความสำคัญกับจุดใดบ้าง,
+Q094,S|W,build,specific,torque|lug|ขั้วต่อ,การขันขั้วต่อด้วย Torque Wrench สำคัญอย่างไร ถ้าผู้รับเหมาไม่ใช้ ท่านจะทำอย่างไร,
+Q095,S|W,build,specific,vfd|commissioning,ในการ Commissioning VFD ขับปั๊ม พารามิเตอร์สำคัญ 5 อันดับแรกคืออะไร หาข้อมูลจากที่ใด,
+Q096,S|W,build,specific,fire alarm|elevator|ลิฟต์,Smoke Detector โถงลิฟต์ทำงานแต่ลิฟต์ไม่ Recall ท่านจะตรวจสอบหาสาเหตุอย่างเป็นระบบอย่างไร ประสานฝ่ายใด,
+Q097,S|W,build,specific,non-conforming|ไม่เป็นไปตาม,ท่านจัดการวัสดุหรืออุปกรณ์ที่ส่งมาหน้างานแต่ไม่เป็นไปตามข้อกำหนดอย่างไร,
+Q098,S|W,build,specific,ฉุกเฉิน|emergency|เปลี่ยนแปลงแบบ,ถ้ามีการขอเปลี่ยนระบบไฟฟ้าฉุกเฉินไปจากแบบที่ได้รับอนุญาต ท่านในฐานะผู้ควบคุมงานจะดำเนินการอย่างไร,
+Q099,S|W,inspect,specific,transformer|test report|หม้อแปลง,ตรวจรับรองหม้อแปลง 2000 kVA ใหม่ ต้องขอดู Test Report อะไรบ้าง และค่าใดใช้พิจารณาอนุมัติจ่ายไฟ,
+Q100,S|W,inspect,specific,coordination|tcc|damage curve,ตรวจรายงาน Protection Coordination แล้วพบ TCC ของ Main CB ตัดกับ Transformer Damage Curve ท่านสรุปและเสนอแนะอย่างไร,
+Q101,S|W,inspect,specific,neutral|led|vfd|harmonic,โรงงานเปลี่ยน LED และติด VFD แล้วสาย Neutral ในตู้ MDB ร้อนจัด ท่านสันนิษฐานสาเหตุและแก้ไขอย่างไร,Triplen harmonics สะสมใน Neutral
+Q102,S|W,inspect,specific,ic|interrupting|panelboard,ประเมินค่า IC ของเบรกเกอร์ในแผงย่อยอย่างไร ถ้าต่ำกว่ากระแสลัดวงจรที่คำนวณได้จะเสี่ยงอะไร,
+Q103,S|W,inspect,specific,energy audit|รายงาน,ท่านประเมินความน่าเชื่อถือของรายงาน Energy Audit อย่างไร มองหาสมมติฐานที่เกินจริงตรงไหน,
+Q104,S|W,inspect,specific,fire alarm|integrated test|cause,แผนทดสอบระบบแจ้งเหตุเพลิงไหม้ที่ทดสอบแค่ Smoke Detector ทุกตัวเพียงพอหรือไม่ ต้องเพิ่ม Integrated Test อะไร,
+Q105,S|W,operate,specific,อำนวยการใช้|operate,ขอบเขตงานอำนวยการใช้ต่างจากงานควบคุมการสร้างและงานพิจารณาตรวจสอบอย่างไร,
+Q106,S|W,operate,specific,generator|no-load|wet stacking,การเดินเครื่องกำเนิดไฟฟ้าตัวเปล่าประจำเดือนมีข้อเสียอย่างไร Wet Stacking คืออะไร,
+Q107,S|W,operate,specific,maintenance|transformer|หม้อแปลง,แผนบำรุงรักษาหม้อแปลงประจำปีควรมีหัวข้อหลักอะไรบ้าง,
+Q108,S|W,operate,specific,fire pump|trip,มอเตอร์ปั๊มน้ำดับเพลิง Trip บ่อย ท่านจะนำทีมตรวจสอบและแก้ไขอย่างเป็นระบบอย่างไร,
+Q109,S|W,operate,specific,black start|ไฟดับ,ท่านจะกำกับการจำลองไฟดับทั้งอาคาร (Black Start Test) อย่างไรให้ระบบสำรองทำงานประสานกัน,
+Q110,S|W,operate,specific,fireman lift|ลิฟต์ดับเพลิง,อธิบายการทดสอบลิฟต์ดับเพลิงเมื่อได้รับสัญญาณ Fire Alarm ทั้ง Phase 1 (Recall) และ Phase 2,
+Q111,P|S|W,all,theory,,อธิบายความแตกต่างระหว่าง System Grounding กับ Equipment Grounding,
+Q112,P|S|W,all,theory,,Overcurrent Protection กับ Short-circuit Protection ต่างกันอย่างไร,
+Q113,P|S|W,all,theory,,ค่า Icu และ Ics ของเซอร์กิตเบรกเกอร์คืออะไร ต่างกันอย่างไร,
+Q114,P|S|W,all,theory,,"RCD, ELCB และ GFCI ต่างกันอย่างไร และ วสท. กำหนดให้ติดตั้งที่ใดบ้าง",
+Q115,S|W,all,theory,,เงื่อนไข 3 ประการในการขนานเครื่องกำเนิดไฟฟ้าเข้ากับระบบคืออะไร ถ้าไม่ตรงจะเกิดอะไรขึ้น,แรงดัน ความถี่ มุมเฟส/ลำดับเฟส
+Q116,S|W,all,theory,,"ฮาร์มอนิกลำดับ 3, 5, 7 เกิดจากโหลดประเภทใด และกระทบนิวทรัลกับหม้อแปลงอย่างไร",
+Q117,S|W,all,theory,,Polarization Index (PI) คืออะไร คำนวณอย่างไร และบอกสภาพฉนวนได้อย่างไร,PI = IR10min / IR1min
+Q118,P|S|W,all,theory,,อธิบายลำดับชั้นของการประกอบวิชาชีพวิศวกรรมควบคุมตามใบอนุญาต ภาคี สามัญ วุฒิ,
+Q119,W,all,management,,ในฐานะวุฒิวิศวกร ท่านจะกำกับดูแลและถ่ายทอดความรู้ให้วิศวกรรุ่นน้องในผลงาน {project} อย่างไร,
+Q120,W,all,management,,"ท่านใช้ดัชนีการเงินใด (Payback, ROI, NPV, IRR) เสนอขออนุมัติโครงการ {project} ต่อผู้บริหาร แต่ละตัวต่างกันอย่างไร",
+Q121,W,plan|design,management,,ท่านประเมินและบริหารความเสี่ยงของโครงการ {project} อย่างไร ครอบคลุมเทคนิค การเงิน และผลกระทบต่อชุมชน,
+Q122,W,plan,management,lcoe|โรงไฟฟ้า|power plant,LCOE คืออะไร และใช้เปรียบเทียบเทคโนโลยีโรงไฟฟ้าอย่างไร,
+Q123,W,plan,management,,ท่านวิเคราะห์ความอ่อนไหว (Sensitivity Analysis) ของโครงการต่อราคาเชื้อเพลิง ค่าไฟ และอัตราแลกเปลี่ยนอย่างไร,
+Q124,W,all,management,,ถ้าวิศวกรในทีมของท่านทำผิดพลาดในงานที่ท่านต้องลงนามรับรอง ท่านจะจัดการอย่างไรในฐานะผู้รับผิดชอบสูงสุด,
+Q125,W,plan,management,grid code|renewable|โรงไฟฟ้า,Grid Code ของไทยสำคัญอย่างไรต่อการวางโครงการโรงไฟฟ้าพลังงานหมุนเวียน ยกตัวอย่างข้อกำหนดสำคัญ,
+Q126,W,all,management,,"นโยบายพลังงานของประเทศ (เช่น PDP, Net Zero) ส่งผลต่อแนวทางการออกแบบหรือวางโครงการแบบ {project} อย่างไร",
+Q127,W,plan|operate,management,iso 50001|enms|energy,ISO 50001 คืออะไร ถ้าต้องนำมาใช้ในองค์กร ท่านจะเริ่มต้นอย่างไร,
+Q128,W,all,management,cybersecurity|scada|iot,การวางแผนระบบไฟฟ้าสมัยใหม่ต้องคำนึงถึง Cybersecurity อย่างไร,
