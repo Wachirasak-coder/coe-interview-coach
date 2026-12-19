@@ -110,11 +110,14 @@ export function generateSession(opts: GenOptions, templates: QuestionTemplate[])
         }
       }
     }
-    // fill rest by score
+    // fill rest by score (overview quota is already satisfied above, so skip
+    // further overview picks here — otherwise it dominates every slot, since
+    // it always carries the highest score bonus)
     const theoryReserved = 1
     const targetWorkQ = Math.max(1, perWork - theoryReserved)
     for (const { t } of scored) {
       if (picked.length >= targetWorkQ) break
+      if (t.category === 'overview') continue
       if (!picked.includes(t)) picked.push(t)
     }
     // fallback if pool too small
@@ -128,13 +131,20 @@ export function generateSession(opts: GenOptions, templates: QuestionTemplate[])
       }
     }
 
-    // theory/ethics slice (10%)
-    const theoryPool = pool.filter(
-      (t) => (t.category === 'theory' || t.category === 'ethics') && !usedIds.has(t.id) && !picked.includes(t)
+    // theory/ethics slice (10%): prefer strict "theory" questions first so the
+    // mix reliably includes fundamentals, with ethics filling any remaining slots
+    const theoryOnlyPool = pool.filter(
+      (t) => t.category === 'theory' && !usedIds.has(t.id) && !picked.includes(t)
+    )
+    const ethicsPool = pool.filter(
+      (t) => t.category === 'ethics' && !usedIds.has(t.id) && !picked.includes(t)
     )
     const theoryPicked: QuestionTemplate[] = []
-    const shuffled = [...theoryPool].sort(() => rand() - 0.5)
-    for (const t of shuffled) {
+    for (const t of [...theoryOnlyPool].sort(() => rand() - 0.5)) {
+      if (theoryPicked.length >= theoryReserved) break
+      theoryPicked.push(t)
+    }
+    for (const t of [...ethicsPool].sort(() => rand() - 0.5)) {
       if (theoryPicked.length >= theoryReserved) break
       theoryPicked.push(t)
     }
