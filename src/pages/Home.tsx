@@ -10,7 +10,6 @@ const DESC: Record<Level, string> = {
   W: 'เพิ่มมุมมองบริหาร เศรษฐศาสตร์ และนโยบาย',
 }
 const ICON: Record<Level, typeof Zap> = { P: Zap, S: Building2, W: Award }
-const TINT: Record<Level, string> = { P: '#E8F1FF', S: '#FFF1E6', W: '#F3ECFF' }
 const INK: Record<Level, string> = { P: '#1C4F9C', S: '#B5541A', W: '#6A3FC7' }
 
 export default function Home() {
@@ -37,8 +36,8 @@ export default function Home() {
           onClick={go}
           disabled={!selected}
           aria-label="ไปหน้าผลงาน"
-          className="w-12 h-12 rounded-full grid place-items-center text-white shrink-0 disabled:opacity-40"
-          style={{ background: 'var(--primary-gradient)' }}
+          className="w-12 h-12 rounded-full grid place-items-center shrink-0 disabled:opacity-40"
+          style={{ background: 'var(--primary-gradient)', color: 'var(--on-primary)' }}
         >
           <Search size={20} />
         </button>
@@ -55,9 +54,9 @@ export default function Home() {
               onClick={() => setLevel(lv)}
               aria-pressed={on}
               className="card flex items-center gap-4 p-3 text-left hover:shadow-md"
-              style={on ? { borderColor: 'var(--text)', boxShadow: '0 0 0 1px var(--text)' } : undefined}
+              style={on ? { borderColor: 'var(--primary)', boxShadow: '0 0 0 1px var(--primary)' } : undefined}
             >
-              <span className="w-14 h-14 rounded-xl grid place-items-center shrink-0" style={{ background: TINT[lv], color: INK[lv] }}>
+              <span className="w-14 h-14 rounded-xl grid place-items-center shrink-0" style={{ background: `color-mix(in srgb, ${INK[lv]} 14%, var(--surface))`, color: `color-mix(in srgb, ${INK[lv]} 75%, var(--text))` }}>
                 <Icon size={26} />
               </span>
               <span className="min-w-0">

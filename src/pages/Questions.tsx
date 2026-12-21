@@ -79,8 +79,8 @@ export default function Questions() {
                     <button onClick={() => toggle(globalIdx, 'starred')} aria-label="ติดดาว" className="p-1">
                       <Star
                         size={20}
-                        fill={item.starred ? '#FF385C' : 'none'}
-                        color={item.starred ? '#FF385C' : 'var(--text-muted)'}
+                        fill={item.starred ? 'var(--primary)' : 'none'}
+                        color={item.starred ? 'var(--primary)' : 'var(--text-muted)'}
                       />
                     </button>
                   </div>

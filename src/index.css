@@ -11,52 +11,59 @@
 @import "@fontsource/sarabun/latin-700.css";
 
 :root {
-  /* Coral Stay theme: warm white, charcoal text, one coral accent */
-  --primary: #FF385C;
-  --primary-hover: #E00B41;
-  --primary-gradient: linear-gradient(90deg, #E61E4D 0%, #D70466 100%);
+  /* Defaults (Canva, the default theme). The active theme overwrites these at runtime: see src/lib/themes.ts */
+  --primary: #8B3DFF;
+  --primary-hover: #7731E8;
+  --primary-gradient: linear-gradient(90deg, #00C4CC 0%, #7D2AE8 100%);
+  --on-primary: #FFFFFF;
   --surface: #FFFFFF;
-  --surface-alt: #F7F7F7;
-  --border: #DDDDDD;
-  --text: #222222;
-  --text-muted: #717171;
-  --home-gradient-end: #FFF1F3;
-}
-.dark {
-  --surface: #121212;
-  --surface-alt: #1E1E1E;
-  --border: #333333;
-  --text: #EDEDED;
-  --text-muted: #A0A0A0;
-  --home-gradient-end: #2A1418;
+  --surface-alt: #F2F3F5;
+  --border: #E0E1E6;
+  --text: #0D1216;
+  --text-muted: #5B6474;
+  --home-gradient-end: #EEE6FF;
+  --header-bg: #FFFFFF;
+  --radius-card: 12px;
+  --radius-btn: 8px;
+  --font-body: 'Noto Sans Thai', 'Sarabun', sans-serif;
+  --font-heading: 'Noto Sans Thai', 'Sarabun', sans-serif;
 }
 
 html, body, #root { height: 100%; }
 body {
-  font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+  font-family: var(--font-body);
   background: var(--surface);
   color: var(--text);
+  transition: background-color .2s, color .2s;
 }
+h1, h2, h3 { font-family: var(--font-heading); }
+
+/* Themes whose page background is the grey "alt" tone, with white cards on top */
+:root[data-style="facebook"] body { background: var(--surface-alt); }
+:root[data-style="netflix"] h1, :root[data-style="prime"] h1 { letter-spacing: -.01em; }
 
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   transition: box-shadow .2s;
 }
 
 .btn-primary {
   background: var(--primary-gradient);
-  color: white;
-  border-radius: 10px;
+  color: var(--on-primary);
+  border-radius: var(--radius-btn);
 }
-.btn-primary:hover:not(:disabled) { filter: brightness(.95); box-shadow: 0 4px 12px rgba(215, 4, 102, .25); }
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(.95);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 30%, transparent);
+}
 
 .btn-secondary {
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--text);
-  border-radius: 10px;
+  border-radius: var(--radius-btn);
 }
 .btn-secondary:hover { background: var(--surface-alt); }
 

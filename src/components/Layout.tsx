@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { Search, FolderKanban, ListChecks, Dumbbell, Library, Settings } from 'lucide-react'
+import ThemePicker from './ThemePicker'
 
 const NAV = [
   { to: '/', label: 'หน้าแรก', icon: Search, end: true },
@@ -15,7 +16,7 @@ export default function Layout() {
       {/* Top header: logo, centred tabs on desktop, settings on the right */}
       <header
         className="no-print sticky top-0 z-20 border-b"
-        style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
+        style={{ background: 'var(--header-bg)', borderColor: 'var(--border)' }}
       >
         <div className="max-w-6xl mx-auto h-16 px-4 md:px-6 flex items-center gap-4">
           <NavLink to="/" className="text-xl font-bold shrink-0" style={{ color: 'var(--primary)' }}>
@@ -37,18 +38,19 @@ export default function Layout() {
                   <span className="relative">
                     {label}
                     {isActive && (
-                      <span className="absolute left-0 right-0 -bottom-2 h-0.5 rounded" style={{ background: 'var(--text)' }} />
+                      <span className="absolute left-0 right-0 -bottom-2 h-0.5 rounded" style={{ background: 'var(--primary)' }} />
                     )}
                   </span>
                 )}
               </NavLink>
             ))}
           </nav>
+          <ThemePicker />
           <NavLink
             to="/settings"
             aria-label="ตั้งค่า"
             className={({ isActive }) =>
-              `ml-auto md:ml-0 w-10 h-10 rounded-full grid place-items-center border transition hover:shadow ${
+              ` w-10 h-10 rounded-full grid place-items-center border transition hover:shadow ${
                 isActive ? 'font-semibold' : ''
               }`
             }
@@ -66,7 +68,7 @@ export default function Layout() {
       {/* Mobile bottom tab bar: grey icons, active in coral */}
       <nav
         className="no-print md:hidden fixed bottom-0 left-0 right-0 z-20 flex justify-around items-center pt-2 pb-3 border-t"
-        style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
+        style={{ background: 'var(--header-bg)', borderColor: 'var(--border)' }}
       >
         {NAV.map(({ to, label, icon: Icon, end }) => (
           <NavLink
