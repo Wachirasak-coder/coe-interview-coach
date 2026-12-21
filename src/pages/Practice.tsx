@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { db, getSettings } from '../lib/db'
 import { CATEGORY_LABEL } from '../lib/types'
 import { Link } from 'react-router-dom'
+import { findSet } from '../lib/sets'
 
 const GENERIC_HINT =
   'โครงตอบ: 1) ที่มา/บริบทของผลงาน 2) หลักการหรือการคำนวณที่ใช้ 3) มาตรฐานที่อ้างอิง 4) ผลลัพธ์ที่เกิดขึ้นจริงในงาน'
@@ -104,7 +105,9 @@ export default function Practice() {
       ) : (
         <div className="text-center">
           <p className="text-sm mb-2" style={{ color: 'var(--text-muted)' }}>
-            {workTitle} · {CATEGORY_LABEL[current.category]} · ข้อ {idx + 1}/{items.length}
+            {[workTitle || findSet(template?.set)?.label, CATEGORY_LABEL[current.category], `ข้อ ${idx + 1}/${items.length}`]
+              .filter(Boolean)
+              .join(' · ')}
           </p>
           <div
             className="text-2xl font-bold mb-6 min-h-24 flex items-center justify-center px-4"
