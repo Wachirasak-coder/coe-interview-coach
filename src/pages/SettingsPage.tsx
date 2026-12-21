@@ -60,7 +60,7 @@ export default function SettingsPage() {
       <section id="theme" className="card p-5 mb-4">
         <h2 className="font-semibold mb-1">หน้าตาแอป</h2>
         <p className="text-sm mb-4" style={{ color: 'var(--text-muted)' }}>
-          เลือกสไตล์ที่ชอบ ใช้ได้ทันทีทุกหน้า (เลียนแบบโทนสีและรูปทรงเท่านั้น ไม่ใช่แอปทางการ)
+          เลือกสไตล์ที่ชอบ ใช้ได้ทันทีทุกหน้า
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5">
           {THEMES.map((t) => {
