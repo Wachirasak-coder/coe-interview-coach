@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react'
 import { db, getSettings } from '../lib/db'
 import type { AppSettings } from '../lib/types'
-import { useAppearance } from '../lib/appState'
-import { isDark, THEME_BY_ID, THEMES } from '../lib/themes'
-import { ThemeSwatch } from '../components/ThemePicker'
-import { Check } from 'lucide-react'
+import { useTheme } from '../lib/appState'
+import { STYLES, useAppStyle } from '../lib/styles'
 
 export default function SettingsPage() {
-  const { style, mode, setStyle, setMode } = useAppearance()
-  const forceDark = THEME_BY_ID[style].forceDark
+  const [theme, setTheme] = useTheme()
+  const [style, setStyle] = useAppStyle()
+  const alwaysDark = STYLES.find((s) => s.id === style)?.alwaysDark
   const [settings, setSettings] = useState<AppSettings | null>(null)
 
   useEffect(() => {
@@ -57,53 +56,50 @@ export default function SettingsPage() {
     <div className="max-w-xl mx-auto px-6 py-8 pb-24">
       <h1 className="text-2xl font-bold mb-6">ตั้งค่า</h1>
 
-      <section id="theme" className="card p-5 mb-4">
-        <h2 className="font-semibold mb-1">หน้าตาแอป</h2>
-        <p className="text-sm mb-4" style={{ color: 'var(--text-muted)' }}>
-          เลือกสไตล์ที่ชอบ ใช้ได้ทันทีทุกหน้า
-        </p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5">
-          {THEMES.map((t) => {
-            const on = style === t.id
+      <section className="card p-5 mb-4">
+        <h2 className="font-semibold mb-3">หน้าตาแอป</h2>
+        <div className="grid grid-cols-2 gap-3">
+          {STYLES.map((st) => {
+            const on = style === st.id
             return (
               <button
-                key={t.id}
-                onClick={() => setStyle(t.id)}
+                key={st.id}
+                onClick={() => setStyle(st.id)}
                 aria-pressed={on}
-                className="text-left p-2 rounded-xl border transition hover:shadow-md"
+                className="flex flex-col gap-1.5 p-2 text-left"
                 style={{
-                  borderColor: on ? 'var(--primary)' : 'var(--border)',
-                  boxShadow: on ? '0 0 0 2px var(--primary)' : undefined,
+                  borderRadius: 14,
+                  border: on ? '2px solid var(--text)' : '1px solid var(--border)',
+                  background: 'var(--surface)',
                 }}
               >
-                <ThemeSwatch theme={t} dark={isDark(t, mode)} />
-                <span className="flex items-center gap-1 mt-2 text-sm font-semibold">
-                  {t.name}
-                  {on && <Check size={14} style={{ color: 'var(--primary)' }} />}
-                </span>
-                <span className="block text-xs leading-snug" style={{ color: 'var(--text-muted)' }}>{t.desc}</span>
+                <span className="h-16 rounded-[10px]" style={{ background: st.swatch }} />
+                <span className="text-sm font-semibold">{st.label}</span>
+                <span className="text-xs" style={{ color: 'var(--text-muted)' }}>{st.desc}</span>
+                {st.id === 'stories' && <span className="text-xs font-semibold">ค่าตั้งต้น</span>}
               </button>
             )
           })}
         </div>
+      </section>
 
-        <h3 className="font-semibold mb-2 text-sm">โหมดสี</h3>
-        <div className="flex gap-2">
-          {(['light', 'dark', 'system'] as const).map((t) => (
-            <button
-              key={t}
-              onClick={() => setMode(t)}
-              disabled={forceDark}
-              className={`chip px-4 py-2 disabled:opacity-40 ${mode === t && !forceDark ? 'btn-primary' : 'btn-secondary'}`}
-            >
-              {t === 'light' ? 'สว่าง' : t === 'dark' ? 'มืด' : 'ตามระบบ'}
-            </button>
-          ))}
-        </div>
-        {forceDark && (
-          <p className="text-xs mt-2" style={{ color: 'var(--text-muted)' }}>
-            ธีม {THEME_BY_ID[style].name} ใช้พื้นมืดเสมอ
-          </p>
+      <section className="card p-5 mb-4">
+        <h2 className="font-semibold mb-3">โหมดสี</h2>
+        {alwaysDark ? (
+          <p className="text-sm m-0" style={{ color: 'var(--text-muted)' }}>สไตล์นี้เป็นพื้นมืดเสมอ โหมดสีใช้กับสตอรี่ไล่สีและสตูดิโอเทมเพลต</p>
+        ) : (
+          <div className="flex gap-2">
+            {(['light', 'dark', 'system'] as const).map((t) => (
+              <button
+                key={t}
+                onClick={() => setTheme(t)}
+                aria-pressed={theme === t}
+                className={`chip px-4 py-2 ${theme === t ? 'btn-primary' : 'btn-secondary'}`}
+              >
+                {t === 'light' ? 'สว่าง' : t === 'dark' ? 'มืด' : 'ตามเครื่อง'}
+              </button>
+            ))}
+          </div>
         )}
       </section>
 

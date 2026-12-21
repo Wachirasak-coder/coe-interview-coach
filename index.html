@@ -1,11 +1,26 @@
 <!doctype html>
-<html lang="th">
+<html lang="th" data-style="stories">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#8B3DFF" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet" />
     <title>COE Interview Coach</title>
+    <script>
+      // apply the saved look and colour mode before first paint
+      try {
+        var s = localStorage.getItem('coe_style') || 'stories'
+        s = { instagram: 'stories', canva: 'studio', netflix: 'cinema', prime: 'ocean' }[s] || s
+        if (['stories', 'studio', 'cinema', 'ocean'].indexOf(s) < 0) s = 'stories'
+        var t = localStorage.getItem('coe_theme') || 'system'
+        var d = s === 'cinema' || s === 'ocean' || t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.style = s
+        if (d) document.documentElement.classList.add('dark')
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

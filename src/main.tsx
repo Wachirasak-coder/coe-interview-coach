@@ -4,9 +4,6 @@ import { HashRouter } from 'react-router-dom'
 import './index.css'
 import App from './App'
 import { seedTemplatesIfNeeded } from './lib/seed'
-import { initAppearance } from './lib/appState'
-
-initAppearance()
 
 async function bootstrap() {
   await seedTemplatesIfNeeded()

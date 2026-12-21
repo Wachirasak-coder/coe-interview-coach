@@ -7,6 +7,10 @@ const CATEGORIES: Category[] = [
   'overview', 'drawing', 'testing', 'safety', 'ethics', 'specific', 'theory', 'management',
 ]
 
+export const CSV_COLUMNS = [
+  'id', 'levels', 'scopes', 'category', 'keywords', 'template', 'hint', 'set', 'answer', 'evidence', 'ref', 'unverified',
+]
+
 export interface ParseResult {
   ok: QuestionTemplate[]
   errors: { row: number; reason: string; raw: Record<string, string> }[]
@@ -44,14 +48,19 @@ export function parseTemplateRow(
 
   const keywords = splitPipe((raw.keywords || '').toLowerCase())
   const hint = (raw.hint || '').trim() || undefined
+  const opt = (k: string) => (raw[k] || '').trim() || undefined
+  const unverified = /^(1|true|yes)$/i.test((raw.unverified || '').trim()) || undefined
 
   return {
-    template: { id, levels, scopes, category, keywords, template, hint, source },
+    template: {
+      id, levels, scopes, category, keywords, template, hint, source,
+      set: opt('set'), answer: opt('answer'), evidence: opt('evidence'), ref: opt('ref'), unverified,
+    },
   }
 }
 
 export function parseTemplatesCsv(csvText: string, source: 'seed' | 'user'): ParseResult {
-  const parsed = Papa.parse<Record<string, string>>(csvText, {
+  const parsed = Papa.parse<Record<string, string>>(csvText.replace(/^\uFEFF/, ''), {
     header: true,
     skipEmptyLines: true,
   })
@@ -74,6 +83,11 @@ export function templatesToCsv(templates: QuestionTemplate[]): string {
     keywords: t.keywords.join('|'),
     template: t.template,
     hint: t.hint || '',
+    set: t.set || '',
+    answer: t.answer || '',
+    evidence: t.evidence || '',
+    ref: t.ref || '',
+    unverified: t.unverified ? '1' : '',
   }))
-  return Papa.unparse(rows, { columns: ['id', 'levels', 'scopes', 'category', 'keywords', 'template', 'hint'] })
+  return Papa.unparse(rows, { columns: CSV_COLUMNS })
 }
