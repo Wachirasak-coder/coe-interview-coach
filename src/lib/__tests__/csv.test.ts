@@ -45,3 +45,26 @@ describe('parseTemplatesCsv', () => {
     expect(reparsed.ok[0].keywords).toEqual(['a', 'b'])
   })
 })
+
+describe('answer columns', () => {
+  it('reads set, answer, evidence, ref and unverified', () => {
+    const csv = [
+      'id,levels,scopes,category,keywords,template,hint,set,answer,evidence,ref,unverified',
+      'SLD01,S|W,all,drawing,sld,ทำไมเลือกหม้อแปลงขนาดนี้,,sld59,"บรรทัดแรก\nบรรทัดสอง",Load profile,SLD 59 ข้อ · ข้อ 1,1',
+    ].join('\n')
+    const { ok, errors } = parseTemplatesCsv(csv, 'seed')
+    expect(errors).toHaveLength(0)
+    expect(ok[0].set).toBe('sld59')
+    expect(ok[0].answer).toBe('บรรทัดแรก\nบรรทัดสอง')
+    expect(ok[0].evidence).toBe('Load profile')
+    expect(ok[0].ref).toBe('SLD 59 ข้อ · ข้อ 1')
+    expect(ok[0].unverified).toBe(true)
+  })
+
+  it('keeps old seven-column files working', () => {
+    const csv = 'id,levels,scopes,category,keywords,template,hint\nQ1,S,all,specific,,ทดสอบ,'
+    const { ok } = parseTemplatesCsv(csv, 'user')
+    expect(ok[0].answer).toBeUndefined()
+    expect(ok[0].unverified).toBeUndefined()
+  })
+})

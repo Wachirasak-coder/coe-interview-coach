@@ -1,6 +1,6 @@
-import { useState, useSyncExternalStore } from 'react'
-import { applyAppearance, MODE_KEY, readMode, readStyle, STYLE_KEY, type Mode, type ThemeId } from './themes'
+import { useEffect, useState } from 'react'
 import type { Level } from './types'
+import { STYLES, readStyle } from './styles'
 
 const LEVEL_KEY = 'coe_selected_level'
 
@@ -16,38 +16,32 @@ export function useSelectedLevel() {
   return [level, setLevel] as const
 }
 
-// Appearance (UI theme + light/dark mode), shared by every component that uses it.
-type Appearance = { style: ThemeId; mode: Mode }
-let appearance: Appearance = { style: readStyle(), mode: readMode() }
-const listeners = new Set<() => void>()
-
-function setAppearance(next: Partial<Appearance>) {
-  appearance = { ...appearance, ...next }
-  localStorage.setItem(STYLE_KEY, appearance.style)
-  localStorage.setItem(MODE_KEY, appearance.mode)
-  applyAppearance(appearance.style, appearance.mode)
-  listeners.forEach((l) => l())
-}
-
-export function initAppearance() {
-  applyAppearance(appearance.style, appearance.mode)
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-    if (appearance.mode === 'system') applyAppearance(appearance.style, appearance.mode)
-  })
-}
-
-export function useAppearance() {
-  const a = useSyncExternalStore(
-    (cb) => {
-      listeners.add(cb)
-      return () => listeners.delete(cb)
-    },
-    () => appearance
+export function useTheme() {
+  const [theme, setThemeState] = useState<'light' | 'dark' | 'system'>(
+    () => (localStorage.getItem('coe_theme') as 'light' | 'dark' | 'system') || 'system'
   )
-  return {
-    style: a.style,
-    mode: a.mode,
-    setStyle: (style: ThemeId) => setAppearance({ style }),
-    setMode: (mode: Mode) => setAppearance({ mode }),
+  useEffect(() => {
+    const root = document.documentElement
+    const apply = () => {
+      const alwaysDark = STYLES.find((s) => s.id === readStyle())?.alwaysDark ?? false
+      const dark =
+        alwaysDark ||
+        theme === 'dark' ||
+        (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+      root.classList.toggle('dark', dark)
+    }
+    apply()
+    const mq = window.matchMedia('(prefers-color-scheme: dark)')
+    mq.addEventListener('change', apply)
+    window.addEventListener('coe-style-change', apply)
+    return () => {
+      mq.removeEventListener('change', apply)
+      window.removeEventListener('coe-style-change', apply)
+    }
+  }, [theme])
+  const setTheme = (t: 'light' | 'dark' | 'system') => {
+    localStorage.setItem('coe_theme', t)
+    setThemeState(t)
   }
+  return [theme, setTheme] as const
 }

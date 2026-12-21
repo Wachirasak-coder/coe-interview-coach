@@ -6,6 +6,9 @@ import readXlsxFile from 'read-excel-file/browser'
 import writeXlsxFile, { type Row } from 'write-excel-file/browser'
 import { CATEGORY_LABEL, type QuestionTemplate } from '../lib/types'
 import { Download, Trash2, Upload } from 'lucide-react'
+import { QUESTION_SETS, findSet } from '../lib/sets'
+
+const plain = (s: string) => s.replace(/[\u200b-\u200d\ufeff]/g, '').toLowerCase()
 
 function download(filename: string, content: string, mime = 'text/csv;charset=utf-8;') {
   const blob = new Blob(['\uFEFF' + content], { type: mime })
@@ -21,10 +24,14 @@ export default function LibraryPage() {
   const templates = useLiveQuery(() => db.templates.toArray(), [])
   const [preview, setPreview] = useState<ParseResult | null>(null)
   const [search, setSearch] = useState('')
+  const [setFilter, setSetFilter] = useState('all')
   const fileRef = useRef<HTMLInputElement>(null)
 
+  const q = plain(search)
   const filtered = (templates || []).filter(
-    (t) => !search || t.template.includes(search) || t.keywords.some((k) => k.includes(search.toLowerCase()))
+    (t) =>
+      (setFilter === 'all' || t.set === setFilter) &&
+      (!q || plain(t.template).includes(q) || t.keywords.some((k) => k.includes(q)))
   )
 
   const handleFile = async (file: File) => {
@@ -120,8 +127,22 @@ export default function LibraryPage() {
         onChange={(e) => setSearch(e.target.value)}
         placeholder="ค้นหาคำถามหรือคำสำคัญ..."
         className="w-full px-4 py-2 rounded-full border mb-4"
-        style={{ borderColor: 'var(--text-muted)', background: 'var(--surface)' }}
+        style={{ borderColor: 'var(--border)', background: 'var(--surface)', color: 'var(--text)' }}
       />
+
+      <div className="flex flex-wrap gap-2 mb-4" role="group" aria-label="กรองตามชุดคำถาม">
+        {[{ id: 'all', label: 'ทุกชุด' }, ...QUESTION_SETS].map((st) => (
+          <button
+            key={st.id}
+            onClick={() => setSetFilter(st.id)}
+            aria-pressed={setFilter === st.id}
+            className={`chip px-3 py-1.5 ${setFilter === st.id ? 'btn-primary' : 'btn-secondary'}`}
+          >
+            {st.label}
+          </button>
+        ))}
+      </div>
+      <p className="text-sm mb-3" style={{ color: 'var(--text-muted)' }}>แสดง {filtered.length} ข้อ</p>
 
       <div className="space-y-2">
         {filtered.map((t) => (
@@ -138,11 +159,13 @@ function TemplateRow({ t }: { t: QuestionTemplate }) {
       <div>
         <div className="text-xs mb-1" style={{ color: 'var(--text-muted)' }}>
           {t.id} · {CATEGORY_LABEL[t.category]} · {t.levels.join('/')} · {t.source === 'seed' ? 'ชุดตั้งต้น' : 'เพิ่มเอง'}
+          {findSet(t.set) ? ` · ${findSet(t.set)!.label}` : ''}
+          {t.answer ? ' · มีแนวคำตอบ' : ''}
         </div>
         <div className="text-sm">{t.template}</div>
       </div>
       {t.source === 'user' && (
-        <button onClick={() => db.templates.delete(t.id)}>
+        <button onClick={() => db.templates.delete(t.id)} aria-label="ลบคำถามนี้">
           <Trash2 size={16} className="text-red-600" />
         </button>
       )}

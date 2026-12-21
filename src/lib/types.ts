@@ -49,6 +49,16 @@ export interface QuestionTemplate {
   template: string
   hint?: string
   source: 'seed' | 'user'
+  /** question set id, e.g. sld59, jan2569, solar */
+  set?: string
+  /** full model answer from the source file */
+  answer?: string
+  /** evidence worth bringing up, when the source lists it */
+  evidence?: string
+  /** where the question and answer came from */
+  ref?: string
+  /** answer copied from a source file and not checked against the standards */
+  unverified?: boolean
 }
 
 export interface WorkFields {

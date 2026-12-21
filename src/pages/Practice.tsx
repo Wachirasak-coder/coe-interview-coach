@@ -126,12 +126,22 @@ export default function Practice() {
             onChange={(e) => updateItem({ note: e.target.value })}
             placeholder="จดคำตอบของท่านที่นี่..."
             className="w-full h-28 p-3 rounded-xl border mb-4"
-            style={{ borderColor: 'var(--text-muted)', background: 'var(--surface)' }}
+            style={{ borderColor: 'var(--border)', background: 'var(--surface)', color: 'var(--text)' }}
           />
 
           {showHint ? (
-            <div className="card p-4 text-left mb-4 text-sm">
-              <strong>แนวคำตอบ:</strong> {template?.hint || GENERIC_HINT}
+            <div className="text-left mb-4 text-sm p-4 flex flex-col gap-2" style={{ background: 'var(--panel)', borderRadius: 'var(--radius)' }}>
+              <strong style={{ color: 'var(--accent-text)' }}>แนวคำตอบ</strong>
+              <p className="answer-text m-0 leading-relaxed">{template?.answer || template?.hint || GENERIC_HINT}</p>
+              {template?.evidence && (
+                <p className="m-0 leading-relaxed"><strong>หลักฐานที่ควรหยิบยก:</strong> {template.evidence}</p>
+              )}
+              {template?.ref && (
+                <p className="m-0 text-xs" style={{ color: 'var(--text-muted)' }}>
+                  ที่มา: {template.ref}
+                  {template.unverified ? ' · จากไฟล์ต้นฉบับ ยังไม่ได้ตรวจเทียบมาตรฐาน' : ''}
+                </p>
+              )}
             </div>
           ) : (
             <button onClick={() => setShowHint(true)} className="btn-secondary px-4 py-2 mb-4">
