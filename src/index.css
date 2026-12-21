@@ -179,3 +179,6 @@ h1, h2, .font-head { font-family: var(--font-head); }
   .no-print { display: none !important; }
   body { background: white; color: black; }
 }
+
+.dark { color-scheme: dark; }
+input[type="range"], input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); }
