@@ -1,5 +1,4 @@
-// UI themes inspired by the look of popular apps. Colours and shapes only:
-// no logos or brand assets are used.
+// Selectable UI themes (colours, corner radius, fonts).
 
 export type ThemeId =
   | 'coral' | 'facebook' | 'instagram' | 'gemini' | 'claude'
@@ -40,7 +39,7 @@ const THAI_SANS = "'Noto Sans Thai', 'Sarabun', sans-serif"
 export const THEMES: ThemeDef[] = [
   {
     id: 'canva',
-    name: 'Canva',
+    name: 'ไวโอเล็ต',
     desc: 'ค่าเริ่มต้น · ไล่สีฟ้าเทอร์ควอยซ์ถึงม่วง',
     radiusCard: '12px',
     radiusBtn: '8px',
@@ -61,7 +60,7 @@ export const THEMES: ThemeDef[] = [
   },
   {
     id: 'coral',
-    name: 'Coral Stay',
+    name: 'ปะการัง',
     desc: 'ขาวอบอุ่น ปุ่มสีปะการัง',
     radiusCard: '16px',
     radiusBtn: '10px',
@@ -82,7 +81,7 @@ export const THEMES: ThemeDef[] = [
   },
   {
     id: 'facebook',
-    name: 'Facebook',
+    name: 'ฟ้าคลาสสิก',
     desc: 'ฟ้าน้ำเงินคลาสสิก พื้นเทาอ่อน การ์ดขาว',
     radiusCard: '8px',
     radiusBtn: '6px',
@@ -101,7 +100,7 @@ export const THEMES: ThemeDef[] = [
   },
   {
     id: 'instagram',
-    name: 'Instagram',
+    name: 'ซันเซ็ต',
     desc: 'ไล่สีส้ม ชมพู ม่วง บนพื้นขาวมินิมอล',
     radiusCard: '14px',
     radiusBtn: '10px',
@@ -122,7 +121,7 @@ export const THEMES: ThemeDef[] = [
   },
   {
     id: 'gemini',
-    name: 'Gemini',
+    name: 'ออโรร่า',
     desc: 'ไล่สีฟ้า ม่วง ชมพูนุ่ม ๆ ปุ่มทรงแคปซูล',
     radiusCard: '24px',
     radiusBtn: '999px',
@@ -143,7 +142,7 @@ export const THEMES: ThemeDef[] = [
   },
   {
     id: 'claude',
-    name: 'Claude',
+    name: 'ดินเผา',
     desc: 'พื้นงาช้าง สีดินเผา หัวข้อแบบ serif',
     radiusCard: '12px',
     radiusBtn: '8px',
@@ -162,7 +161,7 @@ export const THEMES: ThemeDef[] = [
   },
   {
     id: 'chatgpt',
-    name: 'ChatGPT',
+    name: 'โมโน',
     desc: 'ขาวดำมินิมอล ปุ่มดำทรงแคปซูล',
     radiusCard: '16px',
     radiusBtn: '999px',
@@ -181,7 +180,7 @@ export const THEMES: ThemeDef[] = [
   },
   {
     id: 'netflix',
-    name: 'Netflix',
+    name: 'ซีนีม่า',
     desc: 'พื้นดำ ปุ่มแดงเข้ม ตัวหนา ดูเป็นโรงหนัง',
     forceDark: true,
     radiusCard: '6px',
@@ -201,7 +200,7 @@ export const THEMES: ThemeDef[] = [
   },
   {
     id: 'prime',
-    name: 'Prime Video',
+    name: 'มิดไนท์',
     desc: 'กรมท่าเข้ม ปุ่มฟ้าสว่าง สไตล์สตรีมมิ่ง',
     forceDark: true,
     radiusCard: '8px',
