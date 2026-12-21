@@ -11,20 +11,20 @@
 @import "@fontsource/sarabun/latin-700.css";
 
 :root {
-  /* Defaults (Coral Stay). The active theme overwrites these at runtime: see src/lib/themes.ts */
-  --primary: #FF385C;
-  --primary-hover: #E00B41;
-  --primary-gradient: linear-gradient(90deg, #E61E4D 0%, #D70466 100%);
+  /* Defaults (Canva, the default theme). The active theme overwrites these at runtime: see src/lib/themes.ts */
+  --primary: #8B3DFF;
+  --primary-hover: #7731E8;
+  --primary-gradient: linear-gradient(90deg, #00C4CC 0%, #7D2AE8 100%);
   --on-primary: #FFFFFF;
   --surface: #FFFFFF;
-  --surface-alt: #F7F7F7;
-  --border: #DDDDDD;
-  --text: #222222;
-  --text-muted: #717171;
-  --home-gradient-end: #FFF1F3;
+  --surface-alt: #F2F3F5;
+  --border: #E0E1E6;
+  --text: #0D1216;
+  --text-muted: #5B6474;
+  --home-gradient-end: #EEE6FF;
   --header-bg: #FFFFFF;
-  --radius-card: 16px;
-  --radius-btn: 10px;
+  --radius-card: 12px;
+  --radius-btn: 8px;
   --font-body: 'Noto Sans Thai', 'Sarabun', sans-serif;
   --font-heading: 'Noto Sans Thai', 'Sarabun', sans-serif;
 }

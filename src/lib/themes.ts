@@ -39,9 +39,30 @@ const THAI_SANS = "'Noto Sans Thai', 'Sarabun', sans-serif"
 
 export const THEMES: ThemeDef[] = [
   {
+    id: 'canva',
+    name: 'Canva',
+    desc: 'ค่าเริ่มต้น · ไล่สีฟ้าเทอร์ควอยซ์ถึงม่วง',
+    radiusCard: '12px',
+    radiusBtn: '8px',
+    fontBody: THAI_SANS,
+    fontHeading: THAI_SANS,
+    light: {
+      primary: '#8B3DFF', primaryHover: '#7731E8',
+      primaryGradient: 'linear-gradient(90deg, #00C4CC 0%, #7D2AE8 100%)', onPrimary: '#FFFFFF',
+      surface: '#FFFFFF', surfaceAlt: '#F2F3F5', border: '#E0E1E6',
+      text: '#0D1216', textMuted: '#5B6474', homeGradientEnd: '#EEE6FF', headerBg: '#FFFFFF',
+    },
+    dark: {
+      primary: '#A570FF', primaryHover: '#B78BFF',
+      primaryGradient: 'linear-gradient(90deg, #00C4CC 0%, #7D2AE8 100%)', onPrimary: '#FFFFFF',
+      surface: '#18191B', surfaceAlt: '#0E0F11', border: '#2E3034',
+      text: '#F1F2F4', textMuted: '#A3A9B4', homeGradientEnd: '#221838', headerBg: '#18191B',
+    },
+  },
+  {
     id: 'coral',
     name: 'Coral Stay',
-    desc: 'ธีมเดิม ขาวอบอุ่น ปุ่มสีปะการัง',
+    desc: 'ขาวอบอุ่น ปุ่มสีปะการัง',
     radiusCard: '16px',
     radiusBtn: '10px',
     fontBody: THAI_SANS,
@@ -140,27 +161,6 @@ export const THEMES: ThemeDef[] = [
     },
   },
   {
-    id: 'canva',
-    name: 'Canva',
-    desc: 'ไล่สีฟ้าเทอร์ควอยซ์ถึงม่วง สดใสสร้างสรรค์',
-    radiusCard: '12px',
-    radiusBtn: '8px',
-    fontBody: THAI_SANS,
-    fontHeading: THAI_SANS,
-    light: {
-      primary: '#8B3DFF', primaryHover: '#7731E8',
-      primaryGradient: 'linear-gradient(90deg, #00C4CC 0%, #7D2AE8 100%)', onPrimary: '#FFFFFF',
-      surface: '#FFFFFF', surfaceAlt: '#F2F3F5', border: '#E0E1E6',
-      text: '#0D1216', textMuted: '#5B6474', homeGradientEnd: '#EEE6FF', headerBg: '#FFFFFF',
-    },
-    dark: {
-      primary: '#A570FF', primaryHover: '#B78BFF',
-      primaryGradient: 'linear-gradient(90deg, #00C4CC 0%, #7D2AE8 100%)', onPrimary: '#FFFFFF',
-      surface: '#18191B', surfaceAlt: '#0E0F11', border: '#2E3034',
-      text: '#F1F2F4', textMuted: '#A3A9B4', homeGradientEnd: '#221838', headerBg: '#18191B',
-    },
-  },
-  {
     id: 'chatgpt',
     name: 'ChatGPT',
     desc: 'ขาวดำมินิมอล ปุ่มดำทรงแคปซูล',
@@ -223,12 +223,13 @@ export const THEMES: ThemeDef[] = [
 
 export const THEME_BY_ID = Object.fromEntries(THEMES.map((t) => [t.id, t])) as Record<ThemeId, ThemeDef>
 
+export const DEFAULT_THEME: ThemeId = 'canva'
 export const STYLE_KEY = 'coe_style'
 export const MODE_KEY = 'coe_theme'
 
 export function readStyle(): ThemeId {
   const v = localStorage.getItem(STYLE_KEY) as ThemeId | null
-  return v && v in THEME_BY_ID ? v : 'coral'
+  return v && v in THEME_BY_ID ? v : DEFAULT_THEME
 }
 
 export function readMode(): Mode {
