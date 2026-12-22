@@ -18,6 +18,12 @@ describe('questions-seed.csv', () => {
     expect(new Set(ok.map((t) => t.id)).size).toBe(ok.length)
   })
 
+  it('has no building-inspector or building-control-law questions (removed on request)', () => {
+    const removed = 'Q508 Q509 Q518 Q520 Q534 Q557 Q583 Q598 Q038 Q083 Q337 Q343 Q422 Q442 Q462 Q513 Q533 Q548 Q573 Q629 Q639 Q664 Q1047 Q1122 J6903'.split(' ')
+    expect(ok.filter((t) => removed.includes(t.id))).toEqual([])
+    expect(ok.filter((t) => /ตรวจสอบอาคาร|ในฐานะ(สามัญวิศวกร)?ผู้ตรวจสอบ|ควบคุมอาคาร/.test(t.template))).toEqual([])
+  })
+
   it('gives every answered question a source', () => {
     expect(ok.filter((t) => t.answer && !t.ref)).toEqual([])
   })
@@ -45,6 +51,17 @@ describe('seedTemplatesIfNeeded', () => {
     expect((await db.templates.get('U1'))?.template).toBe('ของฉัน')
     expect((await db.templates.get('Q001'))?.template).not.toBe('เก่า')
     expect(await db.templates.get('SLD01')).toBeTruthy()
+  })
+
+  it('removes seed questions that left the CSV but keeps people\'s own', async () => {
+    await db.templates.bulkPut([
+      { id: 'GONE1', levels: ['S'], scopes: 'all', category: 'specific', keywords: [], template: 'ตัดออกแล้ว', source: 'seed' },
+      { id: 'U2', levels: ['S'], scopes: 'all', category: 'specific', keywords: [], template: 'ของฉัน', source: 'user' },
+    ])
+    localStorage.setItem('coe_seed_version', '3')
+    await seedTemplatesIfNeeded()
+    expect(await db.templates.get('GONE1')).toBeUndefined()
+    expect((await db.templates.get('U2'))?.template).toBe('ของฉัน')
   })
 
   it('does nothing when already on the current version', async () => {
