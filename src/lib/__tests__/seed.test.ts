@@ -19,7 +19,7 @@ describe('questions-seed.csv', () => {
   })
 
   it('has no building-inspector or building-control-law questions (removed on request)', () => {
-    const removed = 'Q508 Q509 Q518 Q520 Q534 Q557 Q583 Q598 Q038 Q083 Q337 Q343 Q422 Q442 Q462 Q513 Q533 Q548 Q573 Q629 Q639 Q664 Q1047 Q1122 J6903'.split(' ')
+    const removed = 'Q508 Q509 Q518 Q520 Q534 Q557 Q583 Q598 Q038 Q083 Q337 Q343 Q422 Q442 Q462 Q513 Q533 Q548 Q573 Q629 Q639 Q664 Q1047 Q1122 J6903 J6902 Q597'.split(' ')
     expect(ok.filter((t) => removed.includes(t.id))).toEqual([])
     expect(ok.filter((t) => /ตรวจสอบอาคาร|ในฐานะ(สามัญวิศวกร)?ผู้ตรวจสอบ|ควบคุมอาคาร/.test(t.template))).toEqual([])
   })
