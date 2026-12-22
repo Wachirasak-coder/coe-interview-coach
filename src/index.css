@@ -117,6 +117,9 @@
 }
 
 html, body, #root { height: 100%; }
+/* never let one wide element widen the whole page on phones */
+html { overflow-x: clip; }
+body, #root { max-width: 100%; }
 body {
   font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
   background: var(--bg);

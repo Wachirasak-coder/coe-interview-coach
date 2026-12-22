@@ -19,7 +19,7 @@ export default function Layout() {
   const wordmark = style === 'cinema' ? 'COE COACH' : 'COE Interview Coach'
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col w-full overflow-x-clip">
       <header
         className="no-print sticky top-0 z-20"
         style={
@@ -69,7 +69,7 @@ export default function Layout() {
         </div>
       </header>
 
-      <main className="flex-1 pb-20 md:pb-0">
+      <main className="flex-1 min-w-0 pb-20 md:pb-0">
         <Outlet />
       </main>
 
