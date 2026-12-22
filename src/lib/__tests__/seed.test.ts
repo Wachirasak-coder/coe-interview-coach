@@ -29,7 +29,7 @@ describe('questions-seed.csv', () => {
   })
 
   it('has the real-exam rounds added on 2026-12-22', () => {
-    for (const set of ['nov2568', 'mar2569', 'may2569', 'jun2569', 'wut2564']) {
+    for (const set of ['nov2568', 'mar2569', 'may2569', 'jun2569', 'wut2564', 'elec20']) {
       expect(ok.filter((t) => t.set === set).length).toBeGreaterThan(10)
     }
   })

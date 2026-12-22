@@ -16,6 +16,7 @@ export const QUESTION_SETS: QuestionSet[] = [
   { id: 'jan2569', label: 'ข้อสอบจริง ม.ค. 2569', desc: 'คำถามจริง พร้อมแนวคำตอบ', level: 'S', badge: 'ม.ค.' },
   { id: 'nov2568', label: 'ข้อสอบจริง พ.ย. 2568', desc: 'สามัญ คำนวณและการป้องกัน', level: 'S', badge: 'พ.ย.' },
   { id: 'wut2564', label: 'ข้อสอบจริง วุฒิ (Single Line)', desc: 'วุฒิ ก.ค. 2564 ถามจาก SLD อย่างเดียว', level: 'W', badge: 'วุฒิ' },
+  { id: 'elec20', label: 'แนวคำถามสาขาไฟฟ้า 20 ข้อ', desc: 'SLD การคำนวณ สายดิน ป้องกัน และกฎหมาย', level: 'S', badge: 'ไฟฟ้า' },
   { id: 'sld59', label: 'Single Line Diagram', desc: 'คำถามเจาะลึกจาก SLD ที่ยื่น', level: 'S', badge: 'SLD' },
   { id: 'sfk22', label: 'สรุปคำถาม สฟก.', desc: 'หม้อแปลง ระบบป้องกัน สายไฟ ล่อฟ้า', level: 'S', badge: 'สฟก' },
   { id: 'solar', label: 'Solar Cell & Solar Roof', desc: 'ครบ 5 ขอบเขตงาน', level: 'S', badge: 'PV' },

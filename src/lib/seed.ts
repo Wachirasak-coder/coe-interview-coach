@@ -3,7 +3,7 @@ import { parseTemplatesCsv } from './csv'
 import rawCsv from '../data/questions-seed.csv?raw'
 
 /** Raise this whenever questions-seed.csv changes, so people who already use the app get the new rows. */
-export const SEED_VERSION = 5
+export const SEED_VERSION = 6
 const VERSION_KEY = 'coe_seed_version'
 
 function storedVersion(): number {

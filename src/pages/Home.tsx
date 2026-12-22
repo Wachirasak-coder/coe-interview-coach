@@ -15,6 +15,7 @@ const DESC: Record<Level, string> = {
   W: 'เพิ่มมุมมองบริหาร เศรษฐศาสตร์ และนโยบาย',
 }
 const CARD_BG: Record<string, string> = {
+  elec20: 'linear-gradient(135deg, #0F766E, #2DD4BF)',
   jun2569: 'linear-gradient(135deg, #2563EB, #22D3EE)',
   may2569: 'linear-gradient(135deg, #16A34A, #84CC16)',
   mar2569: 'linear-gradient(135deg, #EA580C, #FACC15)',
@@ -28,6 +29,7 @@ const CARD_BG: Record<string, string> = {
   wutthi: 'linear-gradient(135deg, #1F2937, #4B5563)',
 }
 const POSTER_BG: Record<string, string> = {
+  elec20: 'linear-gradient(160deg, #0B3D38, #041A18)',
   jun2569: 'linear-gradient(160deg, #0B2A5C, #050F24)',
   may2569: 'linear-gradient(160deg, #0F3D1E, #06180C)',
   mar2569: 'linear-gradient(160deg, #5C2A06, #241002)',
