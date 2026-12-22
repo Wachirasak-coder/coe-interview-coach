@@ -24,6 +24,16 @@ describe('questions-seed.csv', () => {
     expect(ok.filter((t) => /ตรวจสอบอาคาร|ในฐานะ(สามัญวิศวกร)?ผู้ตรวจสอบ|ควบคุมอาคาร/.test(t.template))).toEqual([])
   })
 
+  it('names no outside person, chat group or member tier as a source', () => {
+    expect(raw).not.toMatch(/pakorn|vvip|\[line\]|ชุดคำถามที่วิศวกรไฟฟ้าควร/i)
+  })
+
+  it('has the real-exam rounds added on 2026-12-22', () => {
+    for (const set of ['nov2568', 'mar2569', 'may2569', 'jun2569', 'wut2564']) {
+      expect(ok.filter((t) => t.set === set).length).toBeGreaterThan(10)
+    }
+  })
+
   it('gives every answered question a source', () => {
     expect(ok.filter((t) => t.answer && !t.ref)).toEqual([])
   })

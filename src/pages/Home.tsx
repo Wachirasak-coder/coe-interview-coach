@@ -15,6 +15,11 @@ const DESC: Record<Level, string> = {
   W: 'เพิ่มมุมมองบริหาร เศรษฐศาสตร์ และนโยบาย',
 }
 const CARD_BG: Record<string, string> = {
+  jun2569: 'linear-gradient(135deg, #2563EB, #22D3EE)',
+  may2569: 'linear-gradient(135deg, #16A34A, #84CC16)',
+  mar2569: 'linear-gradient(135deg, #EA580C, #FACC15)',
+  nov2568: 'linear-gradient(135deg, #9333EA, #EC4899)',
+  wut2564: 'linear-gradient(135deg, #B91C1C, #F97316)',
   jan2569: 'linear-gradient(135deg, #FF6B6B, #F59E0B)',
   sld59: 'linear-gradient(135deg, #5A32FA, #7D2AE8)',
   sfk22: 'linear-gradient(135deg, #0E7490, #0EA5E9)',
@@ -23,6 +28,11 @@ const CARD_BG: Record<string, string> = {
   wutthi: 'linear-gradient(135deg, #1F2937, #4B5563)',
 }
 const POSTER_BG: Record<string, string> = {
+  jun2569: 'linear-gradient(160deg, #0B2A5C, #050F24)',
+  may2569: 'linear-gradient(160deg, #0F3D1E, #06180C)',
+  mar2569: 'linear-gradient(160deg, #5C2A06, #241002)',
+  nov2568: 'linear-gradient(160deg, #3D0F5C, #180624)',
+  wut2564: 'linear-gradient(160deg, #5C1010, #240606)',
   jan2569: 'linear-gradient(160deg, #6B1010, #200606)',
   sld59: 'linear-gradient(160deg, #3A3A3A, #1C1C1C)',
   sfk22: 'linear-gradient(160deg, #1D2F5C, #0D1428)',
