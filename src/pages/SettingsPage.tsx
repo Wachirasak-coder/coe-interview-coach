@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { db, getSettings } from '../lib/db'
 import type { AppSettings } from '../lib/types'
 import { useTheme } from '../lib/appState'
-import { STYLES, useAppStyle } from '../lib/styles'
+import { DEFAULT_STYLE, STYLES, useAppStyle } from '../lib/styles'
 
 export default function SettingsPage() {
   const [theme, setTheme] = useTheme()
@@ -57,8 +57,9 @@ export default function SettingsPage() {
       <h1 className="text-2xl font-bold mb-6">ตั้งค่า</h1>
 
       <section className="card p-5 mb-4">
-        <h2 className="font-semibold mb-3">หน้าตาแอป</h2>
-        <div className="grid grid-cols-2 gap-3">
+        <h2 className="font-semibold mb-1">หน้าตาแอป</h2>
+        <p className="text-sm mt-0 mb-3" style={{ color: 'var(--text-muted)' }}>ทุกสไตล์ใช้โครงหน้าเดียวกัน ต่างกันที่สี</p>
+        <div className="flex flex-col gap-2.5">
           {STYLES.map((st) => {
             const on = style === st.id
             return (
@@ -66,17 +67,24 @@ export default function SettingsPage() {
                 key={st.id}
                 onClick={() => setStyle(st.id)}
                 aria-pressed={on}
-                className="flex flex-col gap-1.5 p-2 text-left"
+                className="flex items-center gap-3.5 p-2.5 pr-3.5 text-left"
                 style={{
-                  borderRadius: 14,
+                  borderRadius: 16,
                   border: on ? '2px solid var(--text)' : '1px solid var(--border)',
                   background: 'var(--surface)',
                 }}
               >
-                <span className="h-16 rounded-[10px]" style={{ background: st.swatch }} />
-                <span className="text-sm font-semibold">{st.label}</span>
-                <span className="text-xs" style={{ color: 'var(--text-muted)' }}>{st.desc}</span>
-                {st.id === 'stories' && <span className="text-xs font-semibold">ค่าตั้งต้น</span>}
+                <span className="w-[76px] h-16 rounded-xl shrink-0" style={{ background: st.swatch, border: '1px solid var(--border)' }} />
+                <span className="flex-1 min-w-0 flex flex-col gap-0.5">
+                  <span className="font-semibold">{st.label}</span>
+                  <span className="text-sm" style={{ color: 'var(--text-muted)' }}>
+                    {st.desc}{st.id === DEFAULT_STYLE ? ' · ค่าเริ่มต้น' : ''}
+                  </span>
+                </span>
+                <span
+                  className="w-[22px] h-[22px] rounded-full shrink-0 box-border"
+                  style={{ border: on ? '7px solid var(--primary)' : '2px solid var(--text-muted)' }}
+                />
               </button>
             )
           })}
@@ -86,7 +94,7 @@ export default function SettingsPage() {
       <section className="card p-5 mb-4">
         <h2 className="font-semibold mb-3">โหมดสี</h2>
         {alwaysDark ? (
-          <p className="text-sm m-0" style={{ color: 'var(--text-muted)' }}>สไตล์นี้เป็นพื้นมืดเสมอ โหมดสีใช้กับสตอรี่ไล่สีและสตูดิโอเทมเพลต</p>
+          <p className="text-sm m-0" style={{ color: 'var(--text-muted)' }}>สไตล์นี้เป็นพื้นมืดเสมอ โหมดสีใช้กับปะการังสว่าง สตอรี่ไล่สี และสตูดิโอเทมเพลต</p>
         ) : (
           <div className="flex gap-2">
             {(['light', 'dark', 'system'] as const).map((t) => (

@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react'
 
-export type AppStyle = 'stories' | 'studio' | 'cinema' | 'ocean'
+export type AppStyle = 'coral' | 'stories' | 'studio' | 'cinema' | 'ocean'
 
 export const STYLES: { id: AppStyle; label: string; desc: string; swatch: string; alwaysDark: boolean }[] = [
+  { id: 'coral', label: 'ปะการังสว่าง', desc: 'ขาวสะอาด เน้นชมพูปะการัง', swatch: 'linear-gradient(135deg, #FFFFFF 0 45%, #FFE3E8 45% 80%, #E31C5F 80%)', alwaysDark: false },
   { id: 'stories', label: 'สตอรี่ไล่สี', desc: 'ขาว สดใส ไล่สีชมพูส้ม', swatch: 'linear-gradient(45deg, #FEDA75, #FA7E1E, #D62976, #962FBF, #4F5BD5)', alwaysDark: false },
   { id: 'studio', label: 'สตูดิโอเทมเพลต', desc: 'ม่วงฟ้า การ์ดแบบเทมเพลต', swatch: 'linear-gradient(135deg, #00C4CC, #7D2AE8)', alwaysDark: false },
   { id: 'cinema', label: 'โรงหนังมืด', desc: 'พื้นดำ เน้นแดง', swatch: 'linear-gradient(160deg, #5C0A0F, #141414)', alwaysDark: true },
   { id: 'ocean', label: 'มหาสมุทรคืน', desc: 'น้ำเงินเข้ม เน้นฟ้า', swatch: 'linear-gradient(120deg, #0F2B44, #1A7FA8)', alwaysDark: true },
 ]
 
-export const DEFAULT_STYLE: AppStyle = 'stories'
+export const DEFAULT_STYLE: AppStyle = 'coral'
 const KEY = 'coe_style'
 const EVENT = 'coe-style-change'
 
@@ -30,7 +31,7 @@ export function readStyle(): AppStyle {
 export function applyStyle(style: AppStyle) {
   document.documentElement.dataset.style = style
   const meta = document.querySelector('meta[name="theme-color"]')
-  const colors: Record<AppStyle, string> = { stories: '#FFFFFF', studio: '#5A32FA', cinema: '#141414', ocean: '#0F171E' }
+  const colors: Record<AppStyle, string> = { coral: '#FFFFFF', stories: '#FFFFFF', studio: '#5A32FA', cinema: '#141414', ocean: '#0F171E' }
   meta?.setAttribute('content', colors[style])
 }
 

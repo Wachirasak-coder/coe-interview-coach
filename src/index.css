@@ -10,8 +10,39 @@
 @import "@fontsource/sarabun/latin-400.css";
 @import "@fontsource/sarabun/latin-700.css";
 
-/* Four looks, picked in Settings (data-style on <html>). Default: stories. */
-:root, [data-style="stories"] {
+/* Five looks, picked in Settings (data-style on <html>). Default: coral. All share one layout and the Anuphan font. */
+:root, [data-style="coral"] {
+  --primary: #E31C5F;
+  --primary-hover: #C1134E;
+  --primary-gradient: linear-gradient(90deg, #E31C5F, #D70466);
+  --on-primary: #FFFFFF;
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-alt: #F7F7F7;
+  --border: #DDDDDD;
+  --text: #222222;
+  --text-muted: #6A6A6A;
+  --panel: #FFF0F3;
+  --accent-text: #C1134E;
+  --radius: 12px;
+  --font-head: 'Anuphan', 'Noto Sans Thai', sans-serif;
+  --home-gradient-end: #FFF0F3;
+  --logo-bg: #E31C5F;
+  --logo-fg: #FFFFFF;
+  --logo-bolt: #FFD2DC;
+}
+.dark[data-style="coral"], .dark:not([data-style]) {
+  --bg: #121212;
+  --surface: #1C1C1C;
+  --surface-alt: #262626;
+  --border: #3A3A3A;
+  --text: #F7F7F7;
+  --text-muted: #B0B0B0;
+  --panel: #3A1520;
+  --accent-text: #FF7A98;
+  --home-gradient-end: #3A1520;
+}
+[data-style="stories"] {
   --primary: #D62976;
   --primary-hover: #B81F63;
   --primary-gradient: linear-gradient(45deg, #FEDA75, #FA7E1E 30%, #D62976 60%, #962FBF 85%, #4F5BD5);
@@ -25,13 +56,13 @@
   --panel: #FFF3F8;
   --accent-text: #C2185B;
   --radius: 12px;
-  --font-head: 'Noto Sans Thai', 'Sarabun', sans-serif;
+  --font-head: 'Anuphan', 'Sarabun', sans-serif;
   --home-gradient-end: #FFF3F8;
   --logo-bg: #000000;
   --logo-fg: #FFFFFF;
   --logo-bolt: #FA7E1E;
 }
-.dark[data-style="stories"], .dark:not([data-style]) {
+.dark[data-style="stories"] {
   --bg: #000000;
   --surface: #121212;
   --surface-alt: #1C1C1C;
@@ -58,7 +89,7 @@
   --panel: #F3EDFE;
   --accent-text: #6A1FD1;
   --radius: 10px;
-  --font-head: 'Prompt', 'Noto Sans Thai', sans-serif;
+  --font-head: 'Anuphan', 'Noto Sans Thai', sans-serif;
   --home-gradient-end: #EDE4FD;
   --logo-bg: #5A32FA;
   --logo-fg: #FFFFFF;
@@ -89,7 +120,7 @@
   --panel: #232323;
   --accent-text: #FF4D57;
   --radius: 4px;
-  --font-head: 'Kanit', 'Noto Sans Thai', sans-serif;
+  --font-head: 'Anuphan', 'Noto Sans Thai', sans-serif;
   --home-gradient-end: #1F0A0B;
   --logo-bg: #E50914;
   --logo-fg: #FFFFFF;
@@ -109,7 +140,7 @@
   --panel: #1A2A38;
   --accent-text: #3CC4F0;
   --radius: 8px;
-  --font-head: 'Noto Sans Thai', 'Sarabun', sans-serif;
+  --font-head: 'Anuphan', 'Sarabun', sans-serif;
   --home-gradient-end: #0F2B44;
   --logo-bg: #00A8E1;
   --logo-fg: #0F171E;
@@ -121,11 +152,10 @@ html, body, #root { height: 100%; }
 html { overflow-x: clip; }
 body, #root { max-width: 100%; }
 body {
-  font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+  font-family: 'Anuphan', 'Noto Sans Thai', 'Sarabun', sans-serif;
   background: var(--bg);
   color: var(--text);
 }
-[data-style="studio"] body { font-family: 'Prompt', 'Noto Sans Thai', sans-serif; }
 h1, h2, .font-head { font-family: var(--font-head); }
 
 .card {

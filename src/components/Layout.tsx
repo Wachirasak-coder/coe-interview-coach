@@ -15,25 +15,20 @@ const NAV = [
 export default function Layout() {
   useTheme() // applies light / dark on every page, not only in Settings
   const [style] = useAppStyle()
-  const gradientHeader = style === 'studio'
   const wordmark = style === 'cinema' ? 'COE COACH' : 'COE Interview Coach'
 
   return (
     <div className="min-h-screen flex flex-col w-full overflow-x-clip">
       <header
         className="no-print sticky top-0 z-20"
-        style={
-          gradientHeader
-            ? { background: 'var(--primary-gradient)', color: '#FFFFFF' }
-            : { background: 'var(--bg)', borderBottom: '1px solid var(--border)' }
-        }
+        style={{ background: 'var(--bg)', borderBottom: '1px solid var(--border)' }}
       >
         <div className="max-w-6xl mx-auto h-16 px-4 md:px-6 flex items-center gap-3">
           <NavLink to="/" className="flex items-center gap-2.5 shrink-0" aria-label="หน้าแรก">
             <Logo size={34} />
             <span
               className="text-lg md:text-xl font-bold font-head"
-              style={{ color: gradientHeader ? '#FFFFFF' : style === 'cinema' ? 'var(--primary)' : 'var(--text)' }}
+              style={{ color: 'var(--primary)' }}
             >
               {wordmark}
             </span>
@@ -47,8 +42,8 @@ export default function Layout() {
                 className="px-4 py-2 rounded-full text-sm transition"
                 style={({ isActive }) => ({
                   fontWeight: isActive ? 700 : 400,
-                  color: gradientHeader ? '#FFFFFF' : isActive ? 'var(--text)' : 'var(--text-muted)',
-                  background: isActive ? (gradientHeader ? 'rgba(255,255,255,.18)' : 'var(--surface-alt)') : 'transparent',
+                  color: isActive ? 'var(--text)' : 'var(--text-muted)',
+                  background: isActive ? 'var(--surface-alt)' : 'transparent',
                 })}
               >
                 {label}
@@ -60,8 +55,8 @@ export default function Layout() {
             aria-label="ตั้งค่า"
             className="ml-auto md:ml-0 w-11 h-11 rounded-full grid place-items-center"
             style={{
-              border: `1px solid ${gradientHeader ? 'rgba(255,255,255,.5)' : 'var(--border)'}`,
-              color: gradientHeader ? '#FFFFFF' : 'var(--text)',
+              border: '1px solid var(--border)',
+              color: 'var(--text)',
             }}
           >
             <Settings size={18} />
@@ -85,11 +80,11 @@ export default function Layout() {
             end={end}
             className="flex flex-col items-center gap-0.5 text-[11px] px-2 min-w-11"
             style={({ isActive }) => ({
-              color: isActive ? (style === 'stories' ? 'var(--text)' : 'var(--primary)') : 'var(--text-muted)',
-              fontWeight: isActive ? 700 : 400,
+              color: isActive ? 'var(--primary)' : 'var(--text-muted)',
+              fontWeight: isActive ? 600 : 400,
             })}
           >
-            <Icon size={22} />
+            <Icon size={22} strokeWidth={1.75} />
             <span>{label}</span>
           </NavLink>
         ))}
