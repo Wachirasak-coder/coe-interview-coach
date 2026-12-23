@@ -204,7 +204,9 @@ h1, h2, .font-head { font-family: var(--font-head); }
 .ring-grad > * { background: var(--bg); border-radius: 999px; }
 
 /* sideways rows (cinema, ocean) */
-.row-scroll { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+.row-scroll { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; padding-bottom: 6px; }
+.row-scroll::-webkit-scrollbar { display: none; }
+@media (min-width: 768px) { .row-scroll { scroll-padding-inline: 24px; } }
 .row-scroll > * { scroll-snap-align: start; flex: none; }
 .answer-text { white-space: pre-line; }
 
